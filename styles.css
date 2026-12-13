@@ -1415,3 +1415,10 @@ button {
   font-weight: 800;
   background: #cbd5e1;
 }
+
+/* Charge (hold) direction: yellow, like the game's charge input */
+.dir-key.dir-charge {
+  background: #facc15;
+  color: #1c1917;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+}
