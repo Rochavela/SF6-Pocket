@@ -1,5 +1,2267 @@
 {
-  "updated": null,
+  "updated": "2026-12-13",
   "license": "Combo text from SuperCombo Wiki (wiki.supercombo.gg); see each source link.",
-  "fighters": {}
+  "fighters": {
+    "Akuma": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Akuma/Combos",
+      "combos": [
+        {
+          "section": "Day 1 Bnbs",
+          "route": "2LP>2LP>2LP>623HP",
+          "position": "Anywhere",
+          "damage": "1650",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Simple light string confirm",
+          "modern": false
+        },
+        {
+          "section": "Day 1 Bnbs",
+          "route": "5LP>2LK>2LP>214LK,2HK",
+          "position": "Anywhere",
+          "damage": "1390",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Useful low string to catch opponents walking away from pressure.",
+          "modern": false
+        },
+        {
+          "section": "Day 1 Bnbs",
+          "route": "2MP,2MP>214MP~6P",
+          "position": "Anywhere",
+          "damage": "2260",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Slightly more reliable at longer range for less damage. Second 2MP still whiffs at max range.",
+          "modern": false
+        },
+        {
+          "section": "Combo Enders",
+          "route": "214PP~6P, DR 6HP~6HP~HK",
+          "position": "~32% to 25%",
+          "damage": "2405",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Easy extension",
+          "modern": false
+        },
+        {
+          "section": "Combo Enders",
+          "route": "214PP~6P, DR 5HP>236LP,623HP",
+          "position": "~32% to 25%",
+          "damage": "2719",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Slightly harder extension for more damage.",
+          "modern": false
+        },
+        {
+          "section": "Combo Enders",
+          "route": "214PP~6P,4HK>236[HP](lvl.2), 214HK",
+          "position": "Corner",
+          "damage": "3060",
+          "drive": "2",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "Simple extension requiring timing with lvl.2 fireball",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Extensions",
+          "route": "2LP/5LP/5LK > DRC~2LP, 2HP",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "3",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Light extension that forces stand, allowing for more ender options.",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Extensions",
+          "route": "2MK/5MP > DRC~5HP, 5MK",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "3",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "These medium buttons can't link into 6HP, so use this route for optimal damage while forcing stand.",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Extensions",
+          "route": "5MK/2MP/5MP~MP > DRC~6HP, 2HP",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "3",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Mediums that can DRC into a powerful 6HP extension.",
+          "modern": false
+        },
+        {
+          "section": "Sa2 Extensions",
+          "route": "2MP > 214PP~6P > SA2, 4HK>236HK~K, 214HK",
+          "position": "Corner",
+          "damage": "4360",
+          "drive": "2",
+          "super": "2",
+          "difficulty": "Easy",
+          "notes": "It is easier to cancel into SA2 from a Medium button using OD Flame at the cost of lower damage.",
+          "modern": false
+        },
+        {
+          "section": "Sa2 Extensions",
+          "route": "5HP > SA2, 4HK>236HK~K, 2HK/214HK",
+          "position": "Corner",
+          "damage": "4460/4600",
+          "drive": "-",
+          "super": "2",
+          "difficulty": "Medium",
+          "notes": "You can opt for a little more damage with H Tatsu or set up a safejump.",
+          "modern": false
+        },
+        {
+          "section": "Sa2 Extensions",
+          "route": "5HP > SA2, 4HK>214KK, 214HK",
+          "position": "Corner",
+          "damage": "4880",
+          "drive": "2",
+          "super": "2",
+          "difficulty": "Easy",
+          "notes": "A little more damage for 2 drive bars.",
+          "modern": false
+        }
+      ]
+    },
+    "Alex": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Alex/Combos",
+      "combos": [
+        {
+          "section": "Normal Hit:",
+          "route": "2LK/2LP/5LP ~ 2LP/5LP > 236LP",
+          "position": "Anywhere (close)",
+          "damage": "1000/1100",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very easy",
+          "notes": "When close enough a second 2LP or 5LP can be added. Damage is then 1130/1230.",
+          "modern": false
+        },
+        {
+          "section": "Normal Hit:",
+          "route": "5LP ~ 5LP ~ 5LP > 623HK",
+          "position": "Anywhere (close)",
+          "damage": "1650",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very easy",
+          "notes": "Other light starters work as well",
+          "modern": false
+        },
+        {
+          "section": "Normal Hit:",
+          "route": "2HP > 2PP > LP ~ HP, 5LK > 623HK/623KK/236LP/236PP",
+          "position": "Anywhere",
+          "damage": "3010/3130/2590/2890",
+          "drive": "0/2",
+          "super": "0",
+          "difficulty": "Intermediate",
+          "notes": "Ending in 623HK purely for damage still gives good oki in the corner.",
+          "modern": false
+        },
+        {
+          "section": "Counter Hit:",
+          "route": "6MP, 2LP > 623HK",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Simple counter hit combo from overhead. Also works with 5LP when close enough but 2LP is more consistent.",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter:",
+          "route": "2HP > 2PP > HP, 623HK",
+          "position": "Anywhere",
+          "damage": "3160",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Seems like the optimal meterless midscreen punish using 2HP",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter:",
+          "route": "236HP, 5MP/2HP > DR ~ 2HP > 236HP ~ 63214P",
+          "position": "Anywhere",
+          "damage": "4065/4265",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "Easy/Intermediate",
+          "notes": "Sideswap. Link with the 5MP is easier and works at all ranges. At longer ranges the 2HP whiffs",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter:",
+          "route": "236HP, 5MP/2HP > DR ~ 2HP > 236HP ~ 63214PP ( > 6 )",
+          "position": "Anywhere",
+          "damage": "4253/4453/4329/4529",
+          "drive": "5",
+          "super": "0",
+          "difficulty": "Easy/Intermediate",
+          "notes": "Holding forward removes sideswap and gives extra damage. Same combo as before. Less drive efficient.",
+          "modern": false
+        }
+      ]
+    },
+    "C.Viper": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/C.Viper/Combos",
+      "combos": [
+        {
+          "section": "Basic Combos",
+          "route": "L~L~5LP > 214HP(~6PP)",
+          "position": "Anywhere",
+          "damage": "1290 (1540)",
+          "drive": "0(1)",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Simple light chain that frame traps reversal buttons if blocked. The first 2 hits can be any chained lights (less damage from 2LK).",
+          "modern": false
+        },
+        {
+          "section": "Basic Combos",
+          "route": "L~L~2LP, 5LK ... / ... > 214HP(~6PP) / ... > 214MP > SA3",
+          "position": "Anywhere",
+          "damage": "1380 (1580) (3380)",
+          "drive": "0(1)",
+          "super": "0(3)",
+          "difficulty": "Easy",
+          "notes": "The first 2 hits can be any chained lights (less damage from 2LK).",
+          "modern": false
+        },
+        {
+          "section": "Basic Combos",
+          "route": "L~LP > 236KK > SA2/SA3",
+          "position": "Anywhere",
+          "damage": "3090 (3590)",
+          "drive": "2",
+          "super": "2(3)",
+          "difficulty": "Easy",
+          "notes": "Simple cashout from a light chain confirm (less damage from 2LK starter).",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "PC DI, 2HP > 623LP > HJC ~ j.236HK, 214HP > 6PP",
+          "position": "Anywhere",
+          "damage": "3280",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "The usual bread and butter follows a PC Drive Impact.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "DI Wall Splat, 2HP > 623LP > HJC ~ j.236HK, 214HP > 6PP",
+          "position": "Corner",
+          "damage": "2520 / 3120",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "Damage increases if the opponent doesn't block the DI.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "214[K], 2HP > 623LP > HJC ~ j.236HK, 214HP > 6PP",
+          "position": "Corner",
+          "damage": "3060 / 3860",
+          "drive": "2",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "Damage increases if the opponent doesn't block the DI.",
+          "modern": false
+        },
+        {
+          "section": "Punish Combos",
+          "route": "PC 5HK > HJC ~ j.HP, 2HP > 623PP > HJC ~ j.236HK, 5HK > HJC ~ 236KK > SA3",
+          "position": "Corner",
+          "damage": "6740 (6990 with Critical Art)",
+          "drive": "6",
+          "super": "3",
+          "difficulty": "Hard",
+          "notes": "Burns all available resources for an all-in combo.",
+          "modern": false
+        }
+      ]
+    },
+    "Cammy": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Cammy/Combos",
+      "combos": [
+        {
+          "section": "Day 1 Bnbs",
+          "route": "5LP~5LP > 236MK",
+          "position": "Anywhere",
+          "damage": "1290",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Very Easy",
+          "notes": "Super basic 3-hit combo that knocks the opponent down and lets Cammy get in close.",
+          "modern": false
+        },
+        {
+          "section": "Day 1 Bnbs",
+          "route": "2MP/5HP > 236HK",
+          "position": "Anywhere",
+          "damage": "1600(1800)",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Very Easy",
+          "notes": "Higher damage and more corner carry than the above combo. Suitable if you happen to punish someone who is pressing buttons.",
+          "modern": false
+        },
+        {
+          "section": "Day 1 Bnbs",
+          "route": "j.HP/j.HK, 5HP > 236HK",
+          "position": "Anywhere",
+          "damage": "2400",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Very Easy",
+          "notes": "Basic jump-in combo. The hitbox of j.HP is easier to connect with, but j.HK hits from farther away.",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Extensions",
+          "route": "...2MP/2MK > 66~2HP, 5HP...",
+          "position": "Anywhere",
+          "damage": "1739 (1448)",
+          "drive": "3",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Any of her medium buttons getting Drive Rush Cancelled lets her get 2HP or 5HP as her next button",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Extensions",
+          "route": "...2MP > 66~5MP, 5HP...",
+          "position": "Anywhere",
+          "damage": "1654",
+          "drive": "3",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "While 5MP is not directly cancelable, the extra hitstun on hit enables 5HP and 2HP links as well",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Extensions",
+          "route": "...2MP > 66~5MP, 2HP, 2MP...",
+          "position": "Anywhere",
+          "damage": "1940",
+          "drive": "3",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "4hk Juggles",
+          "route": "4HK, 236MK/SA3",
+          "position": "Anywhere",
+          "damage": "1680 (4000)",
+          "drive": "0",
+          "super": "(0)3",
+          "difficulty": "Easy",
+          "notes": "The medium Spiral Arrow is the most reliable zero-drive follow-up as light and heavy versions can whiff",
+          "modern": false
+        },
+        {
+          "section": "4hk Juggles",
+          "route": "4HK, DR 5HP~HK",
+          "position": "Anywhere",
+          "damage": "1975",
+          "drive": "1",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Simple follow-up by linking DR 5HP into target combo",
+          "modern": false
+        },
+        {
+          "section": "4hk Juggles",
+          "route": "4HK, DR 5HP>236[HK], 623HK",
+          "position": "Anywhere",
+          "damage": "2222 (2994)",
+          "drive": "1",
+          "super": "0(1)",
+          "difficulty": "Easy",
+          "notes": "Higher damage combo that side switches.",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit Combos",
+          "route": "CH 2LP/5LP, 2MP > 236HK",
+          "position": "Anywhere",
+          "damage": "1700",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Good follow-up to a LP that's part of a frame trap light string.",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit Combos",
+          "route": "CH 5MP, 5HP > 236HK",
+          "position": "Anywhere",
+          "damage": "2320",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Scores a bit more damage by linking 5MP into 5HP.",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit Combos",
+          "route": "CH 214LP, 2LP/5LP > 236MK / CH 214MP, 4MP~HK, j.MP > j.214K / CH 214HP, 2MP > 236HK",
+          "position": "Anywhere",
+          "damage": "1980 (2440) (2140)",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Basic combo from a CH Spin Knuckle if the opponent is too slow when trying to interrupt the startup.",
+          "modern": false
+        }
+      ]
+    },
+    "E.Honda": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/E.Honda/Combos",
+      "combos": [
+        {
+          "section": "Practical Damage Combos",
+          "route": "PC 5HP Dash 2MP 214HP",
+          "position": "Corner (Far)",
+          "damage": "2640",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Practical Damage Combos",
+          "route": "PC 5HP Dash 2MP 214HP 236236P",
+          "position": "Corner (Far)",
+          "damage": "4040",
+          "drive": "0",
+          "super": "1",
+          "difficulty": "Easy",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Practical Damage Combos",
+          "route": "PC 5HP Dash 2MP 214HP 214214P",
+          "position": "Corner (Far)",
+          "damage": "5040",
+          "drive": "0",
+          "super": "3",
+          "difficulty": "Medium",
+          "notes": "",
+          "modern": false
+        }
+      ]
+    },
+    "Ed": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Ed/Combos",
+      "combos": [
+        {
+          "section": "Bread N' Butter Combos",
+          "route": "5MP~HP > 214HP",
+          "position": "Anywhere",
+          "damage": "1770",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "The good 'ol BnB. Works anywhere, pretty much any time. Gives a safejump which can lead to looping this combo on less aware oponents.",
+          "modern": false
+        },
+        {
+          "section": "Bread N' Butter Combos",
+          "route": "5MP~HP > KK~dl.6P, 236LK",
+          "position": "Anywhere",
+          "damage": "1900",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "The BnB, corner carry edition.",
+          "modern": false
+        },
+        {
+          "section": "Bread N' Butter Combos",
+          "route": "5MP~HP > KK~dl.6P, 623HP",
+          "position": "Corner",
+          "damage": "2140",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "The BnB, damage edition.",
+          "modern": false
+        },
+        {
+          "section": "Juggles And Extensions",
+          "route": "...... > 236KK, 623LP, 623HP",
+          "position": "Anywhere",
+          "damage": "1739 (1448)",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Simple followup, light DP can whiff at max flicker range.",
+          "modern": false
+        },
+        {
+          "section": "Psycho Cannon",
+          "route": "5HP > 214214HP, 5HP > 236[HK], 623LP, 214LP",
+          "position": "Anywhere",
+          "damage": "3745",
+          "drive": "0",
+          "super": "2",
+          "difficulty": "Medium",
+          "notes": "Easier combo. Slightly more damage but no wall carry.",
+          "modern": false
+        },
+        {
+          "section": "Psycho Cannon",
+          "route": "5HP > 214214HP, KK, 9, dl.jHK, KK ~ dl.6P, 214HP",
+          "position": "Anywhere",
+          "damage": "3620",
+          "drive": "0",
+          "super": "2",
+          "difficulty": "Hard",
+          "notes": "Optimal meterless combo with great wall carry. Don't delay KK ~ 6P for an easier combo.",
+          "modern": false
+        },
+        {
+          "section": "Psycho Cannon",
+          "route": "5HP > 214214HP, 44, 9, dl.jHK, 236HK, 623LP, 214MP",
+          "position": "Corner",
+          "damage": "4000",
+          "drive": "0",
+          "super": "2",
+          "difficulty": "Medium",
+          "notes": "Optimal corner combo with safe-jump potential. if you delay j.HK perfectly you can end with 214HP or 623HP",
+          "modern": false
+        }
+      ]
+    },
+    "Guile": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Guile/Combos",
+      "combos": [
+        {
+          "section": "Light Starter",
+          "route": "2LP > 2LP > [2]8HK",
+          "position": "Anywhere",
+          "damage": "1520",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "[1] Very Easy",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Light Starter",
+          "route": "2LP > 2LP > SA1, [2]8KK",
+          "position": "Anywhere",
+          "damage": "2160",
+          "drive": "2",
+          "super": "1",
+          "difficulty": "[2] Easy",
+          "notes": "Only 1 hit of OD Flash kick, maybe you can microwalk to get both but i cant do it",
+          "modern": false
+        },
+        {
+          "section": "Light Starter",
+          "route": "2LP > 2LP, 5LK > DR > 5LP, 5MP, 2MP > [2]8HK",
+          "position": "Anywhere",
+          "damage": "1709",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "[3] Medium",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Medium Starter",
+          "route": "5MP, 2MP, [2]8HK",
+          "position": "Anywhere",
+          "damage": "2320",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "[3] Medium",
+          "notes": "Hold downback the moment you press 5MP and delay flashkick",
+          "modern": false
+        },
+        {
+          "section": "Medium Starter",
+          "route": "5MP, 2MP > DR > 2MP, 5MP, 2MP > [2]8HK",
+          "position": "Anywhere",
+          "damage": "2856",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "[3] Medium",
+          "notes": "Avoid doing the 2MP 2MP target combo because it will drop the combo aside from the last one where it will only do 2754",
+          "modern": false
+        },
+        {
+          "section": "Medium Starter",
+          "route": "5MP, 2MP > DR > 2MP, 5MP~4HP > SA1 > [2]8KK",
+          "position": "Anywhere",
+          "damage": "3466",
+          "drive": "5",
+          "super": "1",
+          "difficulty": "[2] Easy",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Heavy Starter",
+          "route": "jHK, 5HP > DR > 5HK, 2MP > [4]6LP, 2MP > [4]6LP, 4HP > [4]6LP > [2]8HK",
+          "position": "Corner",
+          "damage": "3774",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "[5] Very Hard",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Boom Loops",
+          "route": "... > DR > 5MP, 5MP, 2MP > [4]6LP, 4HP > [4]6LP, [2]8HK",
+          "position": "Corner",
+          "damage": "3000",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "[4] Hard",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Boom Loops",
+          "route": "... > DR > 5HK, 2MP > [4]6LP, 2MP > [4]6LP, 4HP > [4]6LP, [2]8HK",
+          "position": "Corner",
+          "damage": "3300",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "[5] Very Hard",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact Combos",
+          "route": "DI w! 2HK~3HK > [2]8HK",
+          "position": "Anywhere",
+          "damage": "2340",
+          "drive": "1",
+          "super": "0",
+          "difficulty": "[2] Easy",
+          "notes": "2180 damage on wallsplat",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact Combos",
+          "route": "DI w! 2HK~3HK > [2]8HK > [2]8KK",
+          "position": "Corner",
+          "damage": "3140",
+          "drive": "1",
+          "super": "0",
+          "difficulty": "[2] Easy",
+          "notes": "2980 damage on wallsplat",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact Combos",
+          "route": "DI w! 5HP > 214LP > [2]8HK",
+          "position": "Corner",
+          "damage": "2640",
+          "drive": "1",
+          "super": "0",
+          "difficulty": "[3] Medium",
+          "notes": "",
+          "modern": false
+        }
+      ]
+    },
+    "Ingrid": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Ingrid/Combos",
+      "combos": [
+        {
+          "section": "Essential Bread And Butter Combos",
+          "route": "2LK~5LP~5LP > 236MK",
+          "position": "Anywhere",
+          "damage": "1370",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Very Easy",
+          "notes": "Meterless confirm off of lights",
+          "modern": false
+        },
+        {
+          "section": "Essential Bread And Butter Combos",
+          "route": "5MP~MK > 214MP",
+          "position": "Anywhere",
+          "damage": "1930",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Very Easy",
+          "notes": "May gain a stock afterwards",
+          "modern": false
+        },
+        {
+          "section": "Essential Bread And Butter Combos",
+          "route": "5MP~MK > 214PP(2), 2KKK, 236MK",
+          "position": "Anywhere",
+          "damage": "3470",
+          "drive": "2",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Combo from 214PP(2)",
+          "modern": false
+        },
+        {
+          "section": "Core Combos",
+          "route": "5LP, 5LK > 236MK",
+          "position": "Anywhere",
+          "damage": "1380",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "-",
+          "modern": false
+        },
+        {
+          "section": "Core Combos",
+          "route": "CH 5LP, 2MP > 214MP",
+          "position": "Anywhere",
+          "damage": "1470",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Counterhit confirm from 4 frame light",
+          "modern": false
+        },
+        {
+          "section": "Core Combos",
+          "route": "PC 5LP, 5MK > 214PP(1), 6KKK",
+          "position": "Anywhere",
+          "damage": "2365",
+          "drive": "2",
+          "super": "-",
+          "difficulty": "Moderate",
+          "notes": "Punish from 4 frame light",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "PC DI, , j.214LP",
+          "position": "Any",
+          "damage": "2000",
+          "drive": "1",
+          "super": "-",
+          "difficulty": "Very Easy",
+          "notes": "Meterless combo for stock and oki (+4 after forward dash)",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "PC DI, 66 4HP~HP > 214MP",
+          "position": "Any",
+          "damage": "2700",
+          "drive": "1",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "May gain a stock afterwards",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "PC DI, 66 4HP~HP > 214HP(2), 6KKK,",
+          "position": "Near Corner",
+          "damage": "3730",
+          "drive": "1",
+          "super": "-",
+          "difficulty": "Moderate",
+          "notes": "Connects from approximately one-third stage distance",
+          "modern": false
+        },
+        {
+          "section": "Super Art 2",
+          "route": "5MP~MK > M.SA2, 5MP~MK > 214LP, 5MP~MK > 236HK > j.214LP",
+          "position": "Any",
+          "damage": "3040",
+          "drive": "0",
+          "super": "2",
+          "difficulty": "Hard",
+          "notes": "-",
+          "modern": false
+        },
+        {
+          "section": "Super Art 2",
+          "route": "5MP~MK > M.SA2, 5MP~MK > 214LP, dl.2HP > DI",
+          "position": "Any",
+          "damage": "2940",
+          "drive": "1",
+          "super": "2",
+          "difficulty": "Hard",
+          "notes": "Drive damage combo (1.7 bars drive damage)",
+          "modern": false
+        },
+        {
+          "section": "Super Art 2",
+          "route": "5MP~MK > M.SA2, 5MP~MK > 214LP, 9 236HK > j.214MP",
+          "position": "Any",
+          "damage": "3000",
+          "drive": "0",
+          "super": "2",
+          "difficulty": "Hard",
+          "notes": "Side swap combo May gain a stock afterwards",
+          "modern": false
+        }
+      ]
+    },
+    "Jamie": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Jamie/Combos",
+      "combos": [
+        {
+          "section": "Light Confirms",
+          "route": "2LP , 5LK~LK > 623HK",
+          "position": "Anywhere",
+          "damage": "1566",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Useful for beating out block strings with big gaps. +39 KD, use to get a drink in.",
+          "modern": false
+        },
+        {
+          "section": "Light Confirms",
+          "route": "2LP , 5LK~LK > 623LK",
+          "position": "Anywhere",
+          "damage": "1314",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "A 5LK might need to be removed based on distance. +42 KD safe jump in the corner, or +4 anywhere after 2 dashes.",
+          "modern": false
+        },
+        {
+          "section": "Light Confirms",
+          "route": "2LP , 2LK , 5LK > 623LK",
+          "position": "Anywhere",
+          "damage": "1233",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "The light portion is useful as a block string due to it pushing further than other light strings.",
+          "modern": false
+        },
+        {
+          "section": "Medium Confirms",
+          "route": "5MP , 5LK > 236LP~LK~LK",
+          "position": "Anywhere",
+          "damage": "1462",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Easy link that leads to a drink.",
+          "modern": false
+        },
+        {
+          "section": "Medium Confirms",
+          "route": "5MP , 5LK > 623MK",
+          "position": "Anywhere",
+          "damage": "1674",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Easy link that leads to a safe jump.",
+          "modern": false
+        },
+        {
+          "section": "Medium Confirms",
+          "route": "2MP > 236HP~HK~HK",
+          "position": "Anywhere",
+          "damage": "1507",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Low-hitting confirm into drink level",
+          "modern": false
+        },
+        {
+          "section": "Heavy Confirms",
+          "route": "2HP > 214HP",
+          "position": "Anywhere",
+          "damage": "1890",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Simple combo but pretty damaging",
+          "modern": false
+        },
+        {
+          "section": "Heavy Confirms",
+          "route": "2HP > 236HP~HK~HK",
+          "position": "Anywhere",
+          "damage": "1777",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Simple combo that leads into drink",
+          "modern": false
+        },
+        {
+          "section": "Heavy Confirms",
+          "route": "2HP > 236HK",
+          "position": "Anywhere",
+          "damage": "2700",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Simple combo that is more damaging than ending in palm",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "2LP, 2HP > 623HK",
+          "position": "Anywhere",
+          "damage": "2007",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "2LP, 2HP > 236HP~K~K",
+          "position": "Anywhere",
+          "damage": "1809",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "+1 drink.",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "2LP, 2MK > 236MP~P~P",
+          "position": "Anywhere",
+          "damage": "1539",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "Ranged option.",
+          "modern": false
+        }
+      ]
+    },
+    "Juri": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Juri/Combos",
+      "combos": [
+        {
+          "section": "Day 1 Bnbs",
+          "route": "2LK~2LP~2LP>214MK,",
+          "position": "Anywhere",
+          "damage": "1010",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Juri's confirms are relatively straightforward. Some lights may have to be cut depending on distance.",
+          "modern": false
+        },
+        {
+          "section": "Day 1 Bnbs",
+          "route": "5MP,2MP>214MK,",
+          "position": "Anywhere",
+          "damage": "1680",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Very common medium route",
+          "modern": false
+        },
+        {
+          "section": "Day 1 Bnbs",
+          "route": "j.HK, 5HP>214HK, 623HP/SA1!/SA3",
+          "position": "Anywhere",
+          "damage": "2630/3470/4800",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "Basic jump-in with typical heavy structure that allows for flexible ender",
+          "modern": false
+        }
+      ]
+    },
+    "Ken": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Ken/Combos",
+      "combos": [
+        {
+          "section": "Starter Combos",
+          "route": "2LK ~ 2LP ~ 5LP > 623HP",
+          "position": "Anywhere",
+          "damage": "1490",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "A light confirm, good for pressure.",
+          "modern": false
+        },
+        {
+          "section": "Starter Combos",
+          "route": "(PC DI), 2LP, 5MP ~ HP > KK ~ 214K",
+          "position": "Anywhere",
+          "damage": "1460 (2180)",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "This combo is risky to do on block because 2LP, 5MP is interruptible but it gives good reward because it gets the opponent to the corner…",
+          "modern": false
+        },
+        {
+          "section": "Starter Combos",
+          "route": "5HP > KK ~ 623P",
+          "position": "Anywhere",
+          "damage": "2500",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "A good punish for moves that recover far away. Can also be done off a Drive Impact wallsplat in the corner.",
+          "modern": false
+        },
+        {
+          "section": "Basic Combos",
+          "route": "2LK ~ 2LP ~ 5LP > 623HP",
+          "position": "Anywhere",
+          "damage": "1490",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "A light confirm, good for pressure.",
+          "modern": false
+        },
+        {
+          "section": "Basic Combos",
+          "route": "2LP ~ 2LK ~ 5LP > 623HP",
+          "position": "Anywhere",
+          "damage": "1510",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "Good for pressure, can catch the opponent trying to walk back after blocking the 2LP.",
+          "modern": false
+        },
+        {
+          "section": "Basic Combos",
+          "route": "2LP ~ (2LP), 5LK > 623HP",
+          "position": "Anywhere",
+          "damage": "1520 (1590)",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "5LK reaches even from the tip of 2LP's reach, making it consistent for abare.",
+          "modern": false
+        },
+        {
+          "section": "Super Art Combos",
+          "route": "Any Cancellable Medium or Heavy Normal > KK ~ HK > 214214K / 236236K / 236236P",
+          "position": "Anywhere",
+          "damage": "Variable",
+          "drive": "0",
+          "super": "1 / 2 / 3",
+          "difficulty": "Medium",
+          "notes": "Ken's main way of going into a super in his grounded combos.",
+          "modern": false
+        },
+        {
+          "section": "Super Art Combos",
+          "route": "(2MP), 5MP ~ HP > 236KK ~ dl.6HK, 236KK ~ dl.6HK, / {KK ~ HK > 214214K} / {KK ~ HK, 236236K} / {KK ~ 623P > 236236P}",
+          "position": "Near Corner or Corner",
+          "damage": "3360 / 3880 / 4805 (3520 / 4040 / 4950)",
+          "drive": "x4",
+          "super": "1 / 2 / 3",
+          "difficulty": "Hard",
+          "notes": "-",
+          "modern": false
+        },
+        {
+          "section": "Super Art Combos",
+          "route": "5MK > 214214K / 236236K / {236236P, 623MP}",
+          "position": "Anywhere",
+          "damage": "2600 / 3400 / 4600",
+          "drive": "0",
+          "super": "1 / 2 / 3",
+          "difficulty": "Very Hard",
+          "notes": "Single-hit confirmable (15-frame window)",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Combos",
+          "route": "PC 5HK, DR ~ 5HP > KK ~ 623P / dl.214K / {623K, 623HP}",
+          "position": "Anywhere",
+          "damage": "2297 / 1840 / 2513",
+          "drive": "",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "Gives you access to good corner carry, higher damage, and better consistency off Punish Counter 5HK for just one bar of drive.",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Combos",
+          "route": "PC 5HK, DR ~ 5HP > 236MK ~ dl.6HK, 623HP",
+          "position": "Near Corner or Corner",
+          "damage": "2550",
+          "drive": "",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "Almost always worth the drive.",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Combos",
+          "route": "PC 5HK, DR ~ 5HP > 236KK ~ dl.6HK, KK ~ 623P / {623K, 623HP}",
+          "position": "Anywhere",
+          "damage": "2652 / 2713",
+          "drive": "x3",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "-",
+          "modern": false
+        }
+      ]
+    },
+    "Kimberly": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Kimberly/Combos",
+      "combos": [
+        {
+          "section": "Normal Hit",
+          "route": "2LP, 2LP, 5LP~MP~HP~HK",
+          "position": "Anywhere",
+          "damage": "1319",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "4f starter, requires a point blank start or else the MP will whiff.",
+          "modern": false
+        },
+        {
+          "section": "Normal Hit",
+          "route": "2LP, 5LP~MP~HP, / 214MK / 22P Spraycan",
+          "position": "Corner",
+          "damage": "1542 (1002)",
+          "drive": "",
+          "super": "",
+          "difficulty": "Medium",
+          "notes": "In the corner, Kimberly can cut her Bushin Prism Strikes chain short to secure a stronger juggle or a Spraycan setup.",
+          "modern": false
+        },
+        {
+          "section": "Normal Hit",
+          "route": "2LK, 5LP, 5LK > 214HK/236LP",
+          "position": "Anywhere",
+          "damage": "1287 (1071)",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Low starter, and Kimberly's most consistent light conversion.",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit",
+          "route": "CH 2LP/5LP, 2MP, 5MP~HP ...",
+          "position": "Anywhere",
+          "damage": "1318~ (1008~)",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Linking from a CH Light into a Medium allows stronger combo enders.",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit",
+          "route": "CH 2MP, 5HP > 236HP ...",
+          "position": "Anywhere",
+          "damage": "1662~",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Good meterless CH starter from closer ranges.",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit",
+          "route": "CH 2MK, 5MP~HP ...",
+          "position": "Anywhere",
+          "damage": "1377~",
+          "drive": "",
+          "super": "",
+          "difficulty": "Medium",
+          "notes": "Useful after meaty 2MK if the opponent wakes up with a button, but doesn't work from outside close range.",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "PC 5LK > 236MP",
+          "position": "Anywhere",
+          "damage": "1188",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Useful cancel route for max range meterless light punishes. Useful if you're not confident that your other normals can reach.",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "PC 2LP, 2HP/5MK ...",
+          "position": "Anywhere",
+          "damage": "900~ (756~)",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Important links after a 4f punish.",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "PC 5LP, 5HP > 236HP ...",
+          "position": "Anywhere",
+          "damage": "1206~",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "5f punish starter that works from farther out.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "DI (Wallsplat), 2HP > 236K~LK, instant j.236P",
+          "position": "Corner",
+          "damage": "2790 (2217)",
+          "drive": "1",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Works on Hit/Block.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "DI (Wallsplat), 2HP > 236K~LK, instant j.236PP ... / ... 6HK~j.HP/j.HK / ... 236K~LK, 236LP > SA3",
+          "position": "Corner",
+          "damage": "2943(2469) 5069(4628)",
+          "drive": "3",
+          "super": "0~3",
+          "difficulty": "Medium",
+          "notes": "Works on Hit/Block.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "DI (Wallsplat), 2HP > 236K~LK, 236LP > SA3",
+          "position": "Corner",
+          "damage": "4412 (3814)",
+          "drive": "1",
+          "super": "3",
+          "difficulty": "Easy",
+          "notes": "Works on Hit/Block. Good way to cash out damage without spending extra Drive gauge. () refers to damage from blocked DI wall splat.",
+          "modern": false
+        }
+      ]
+    },
+    "Lily": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Lily/Combos",
+      "combos": [
+        {
+          "section": "Light Starter",
+          "route": "L > L > LP > 623MP",
+          "position": "Anywhere",
+          "damage": "1390",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Basic resourceless hitconfirm. 623MP has the most combo range against both standing and crouching.",
+          "modern": false
+        },
+        {
+          "section": "Light Starter",
+          "route": "L > 2LP > 2LP > 623HP",
+          "position": "Anywhere Standing",
+          "damage": "1470",
+          "drive": "",
+          "super": "",
+          "difficulty": "Medium",
+          "notes": "Only works at point-blank against a standing opponent.",
+          "modern": false
+        },
+        {
+          "section": "Light Starter",
+          "route": "L > LP > 623HP/MP/LP",
+          "position": "Anywhere",
+          "damage": "1380/1240/1170",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "2-hit confirms are more flexible.",
+          "modern": false
+        },
+        {
+          "section": "Medium / Heavy Starter",
+          "route": "HP/MK > 214LP",
+          "position": "Anywhere",
+          "damage": "1500",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Can be safe on block when spaced correctly. 2HP/4HP/6HP make this gapless, and so good for drive chip.",
+          "modern": false
+        },
+        {
+          "section": "Medium / Heavy Starter",
+          "route": "MK > 236LK",
+          "position": "Anywhere",
+          "damage": "1400",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Unsafe and not confirmable, but provides a better knockdown than the above.",
+          "modern": false
+        },
+        {
+          "section": "Medium / Heavy Starter",
+          "route": "HP > 236MK/LK",
+          "position": "Anywhere",
+          "damage": "1900/1800",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Lighter versions give a closer knockdown.",
+          "modern": false
+        },
+        {
+          "section": "Special Starter",
+          "route": "214MP > SA3",
+          "position": "Anywhere",
+          "damage": "4500(4900)",
+          "drive": "",
+          "super": "3",
+          "difficulty": "Medium",
+          "notes": "Single hit confirmable, anti Drive Impact combo.",
+          "modern": false
+        },
+        {
+          "section": "Special Starter",
+          "route": "236KK > SA2",
+          "position": "Anywhere",
+          "damage": "3080",
+          "drive": "2",
+          "super": "2",
+          "difficulty": "Easy",
+          "notes": "Huge range whiff punish or anti-air or in general just anti-not-blocking.",
+          "modern": false
+        },
+        {
+          "section": "Special Starter",
+          "route": "Late-Hit 236MK/HK, 623LP/MP",
+          "position": "Corner",
+          "damage": "1800~2000",
+          "drive": "",
+          "super": "",
+          "difficulty": "Hard",
+          "notes": "Condor Spire must hit towards the end of its active frames: 623LP: 10~13f, 623MP: 12~13f",
+          "modern": false
+        },
+        {
+          "section": "Anti-Air Starter",
+          "route": "AA CH 2HP > (Crumple Starter Combo)",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "",
+          "super": "",
+          "difficulty": "Medium",
+          "notes": "Leads to the same combos as a PC 5HP > DRC~2HP crumple, but dealing ~800-900 less damage.",
+          "modern": false
+        },
+        {
+          "section": "Anti-Air Starter",
+          "route": "AA CH 2HP > DRC~4HP > (Crumple Starter Combo)",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "3",
+          "super": "",
+          "difficulty": "Medium",
+          "notes": "As above, but makes the Counter-hit confirmable.",
+          "modern": false
+        },
+        {
+          "section": "Anti-Air Starter",
+          "route": "AA CH 2HP > 214HP/MP",
+          "position": "Anywhere",
+          "damage": "1700/1500",
+          "drive": "",
+          "super": "",
+          "difficulty": "Medium",
+          "notes": "Hold punch and release it on reaction to the Counter-hit to juggle the opponent.",
+          "modern": false
+        }
+      ]
+    },
+    "Luke": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Luke/Combos",
+      "combos": [
+        {
+          "section": "Normal Hit",
+          "route": "2MP, 5LK/2LP...",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "This doubles as a pressure string but will trade with 4f buttons when using 5LK.",
+          "modern": false
+        },
+        {
+          "section": "Normal Hit",
+          "route": "2LK > 2LP > 2LP... / / 2LP > 2LK > 2LP...",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "Doubles as a pressure string.",
+          "modern": false
+        },
+        {
+          "section": "Normal Hit",
+          "route": "spaced 5HK > 2LP... /",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "While 5HK is usually only +2 on hit, it can be spaced to be up to +7. 2LP always connects after a spaced hit.",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit",
+          "route": "CH 5LK, 2LP...",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "An immediate DRC into 2MP is better than linking off of CH 5LK",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit",
+          "route": "CH 2LP, 2MP...",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "2LP into 2MP is a great CH confirm, as it connects at almost any 2LP range except at the very tip.",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit",
+          "route": "CH 2MP, 2MP...",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "For metered follow-ups, the second 2MP is best used to cancel into 214PP in the corner, or 214PP~PP for good damage and a hard knockdown…",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "PC 5LK/2LP, 5LP~MP~HP/2HP...",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Niche Light punish follow-ups, which will whiff when punishing extended hurtboxes with these normals, so an immediate DRC is generally…",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "PC 2MP, 5MP...",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Useful hitconfirm if you're in burnout and outside 2HP range; it is almost guaranteed unless 2MP hits at the very tip, and has good damage…",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "PC 5MP, 2MP...",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Useful link that allows 5MP to convert into more damage or start a full combo by spending resources.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "PC HPHK, 5HP/2HP...",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Punish Counter Drive Impact links into HP buttons to start your BNB.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "HPHK CRUSH, 5HP > pf.214LP/214[LP]...",
+          "position": "Corner",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "2HP drops due to them already being launched, so use 5HP instead.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "HPHK STUN, j9 > j.HK > 2HP/5HP > pf.214LP/214[LP]...",
+          "position": "Corner",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "If your jump-in hits late enough 5HP can be used for slightly more damage. An alternative route for mental damage is to Taunt > 2HP instead.",
+          "modern": false
+        }
+      ]
+    },
+    "Mai": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Mai/Combos",
+      "combos": [
+        {
+          "section": "Day 1 Bnbs",
+          "route": "2LK/2LP~2LP(~2LP) > 236LK",
+          "position": "Anywhere",
+          "damage": "1100-1230",
+          "drive": "-",
+          "super": "-",
+          "difficulty": "Very Easy",
+          "notes": "Starting with 2LK can catch your opponent walking backwards.",
+          "modern": false
+        },
+        {
+          "section": "Day 1 Bnbs",
+          "route": "H/M/5LP > 236KK, j.MP, 236236P",
+          "position": "Anywhere",
+          "damage": "2300-3220",
+          "drive": "2",
+          "super": "1",
+          "difficulty": "Easy",
+          "notes": "The easiest way to combo into level 1 and get your flame stocks mid-screen.",
+          "modern": false
+        },
+        {
+          "section": "Day 1 Bnbs",
+          "route": "M/H > DRC 4HK, 2MP > 214HP, 236LK (> SA3)",
+          "position": "Anywhere",
+          "damage": "2078-2696",
+          "drive": "3",
+          "super": "-",
+          "difficulty": "Easy",
+          "notes": "The standard drive rush cancel conversion from 5HP, 2MK, 5MP, etc.",
+          "modern": false
+        },
+        {
+          "section": "Light Confirm Combos",
+          "route": "L ~ L ~ LP > 236LK (> SA3)",
+          "position": "Anywhere",
+          "damage": "1230 3230(3480)",
+          "drive": "",
+          "super": "0 / 3",
+          "difficulty": "Easy",
+          "notes": ". Leaves the opponent close enough to dash up to even when mid-screen. Also allows for an easy albeit heavily scaled conversion into SA3.",
+          "modern": false
+        },
+        {
+          "section": "Light Confirm Combos",
+          "route": "L ~ L ~ 5LP > 214MP (> SA3)",
+          "position": "Anywhere",
+          "damage": "1350 3350(3600)",
+          "drive": "",
+          "super": "0 / 3",
+          "difficulty": "Easy",
+          "notes": ".",
+          "modern": false
+        },
+        {
+          "section": "Light Confirm Combos",
+          "route": "L ~ L ~ LP > 623HK",
+          "position": "Anywhere",
+          "damage": "1470",
+          "drive": "",
+          "super": "0 / 3",
+          "difficulty": "Easy",
+          "notes": ". A more damaging route that knocks the opponent further away, so while this does work mid-screen it is better suited for the corner.",
+          "modern": false
+        },
+        {
+          "section": "Medium/Heavy Confirm Combos",
+          "route": "4HK~HK",
+          "position": "Anywhere",
+          "damage": "2000",
+          "drive": "",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Single-hit confirmable.",
+          "modern": false
+        },
+        {
+          "section": "Medium/Heavy Confirm Combos",
+          "route": "4HK~HK, 623MK/623KK/SA1",
+          "position": "Corner",
+          "damage": "2660 2960 3200",
+          "drive": "0 2 0",
+          "super": "0 0 1",
+          "difficulty": "Easy",
+          "notes": "Knockdown advantage per combo ender: 623MK / 623KK / SA1",
+          "modern": false
+        },
+        {
+          "section": "Medium/Heavy Confirm Combos",
+          "route": "M/5HP > 236P/PP",
+          "position": "Anywhere",
+          "damage": "1300",
+          "drive": "0/2",
+          "super": "",
+          "difficulty": "Easy",
+          "notes": "Safe on block if spaced so doesn't need to be hit-confirmed, but doesn't knock down and is vulnerable to Drive Impact before the normal…",
+          "modern": false
+        },
+        {
+          "section": "4f-5f",
+          "route": "PC 5LP, 5HP > (Heavy Combo)",
+          "position": "Anywhere",
+          "damage": "2160+",
+          "drive": "",
+          "super": "",
+          "difficulty": "Medium",
+          "notes": "Generally the best option if in range for 5LP.",
+          "modern": false
+        },
+        {
+          "section": "4f-5f",
+          "route": "PC 2LP, 2MK > (Medium Combo)",
+          "position": "Anywhere",
+          "damage": "1920+",
+          "drive": "",
+          "super": "",
+          "difficulty": "Medium",
+          "notes": "Slightly more reach than 5LP. Can use 5MP instead of 2MK for a tiny bit more damage when slightly closer.",
+          "modern": false
+        },
+        {
+          "section": "4f-5f",
+          "route": "PC 2LP, 236MK/214MP (> SA3)",
+          "position": "Anywhere",
+          "damage": "1160 3560(3860)",
+          "drive": "",
+          "super": "",
+          "difficulty": "Medium",
+          "notes": "For when to far to link 2MK.",
+          "modern": false
+        }
+      ]
+    },
+    "Manon": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Manon/Combos",
+      "combos": [
+        {
+          "section": "Counter-Hit",
+          "route": "CH 5MP, 5LP",
+          "position": "",
+          "damage": "",
+          "drive": "",
+          "super": "",
+          "difficulty": "",
+          "notes": "Easily confirmable.",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit",
+          "route": "CH 2MP, 2MP/5MP",
+          "position": "",
+          "damage": "",
+          "drive": "",
+          "super": "",
+          "difficulty": "",
+          "notes": "Very consistent, especially with 5MP.",
+          "modern": false
+        },
+        {
+          "section": "Counter-Hit",
+          "route": "CH 2MK, 2LP",
+          "position": "",
+          "damage": "",
+          "drive": "",
+          "super": "",
+          "difficulty": "",
+          "notes": "At the ranges Manon uses 2MK, this link doesn't work.",
+          "modern": false
+        },
+        {
+          "section": "The Pieces",
+          "route": "236KK (ground)",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "2",
+          "super": "0",
+          "difficulty": "",
+          "notes": "Manon's most basic and easily accessible launcher.",
+          "modern": false
+        },
+        {
+          "section": "The Pieces",
+          "route": "236P~K",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "",
+          "notes": "Can be used as an extender with DR 4HP > 236P~K on already airborne opponents.",
+          "modern": false
+        },
+        {
+          "section": "The Pieces",
+          "route": "236HK (air)",
+          "position": "Anywhere",
+          "damage": "",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "",
+          "notes": "Much harder to get as an anti-air by itself, it's more useful after a high launcher to squeeze out a tiny bit more damage before…",
+          "modern": false
+        }
+      ]
+    },
+    "Marisa": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Marisa/Combos",
+      "combos": [
+        {
+          "section": "Medium Starters",
+          "route": "5MP~MP > 236MP",
+          "position": "Anywhere",
+          "damage": "2420",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "[1] Very Easy",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Medium Starters",
+          "route": "5MP~MP > 214MP~6P",
+          "position": "Anywhere",
+          "damage": "2280",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "[1] Very Easy",
+          "notes": "Trades damage for better midscreen okizeme.",
+          "modern": false
+        },
+        {
+          "section": "Medium Starters",
+          "route": "5MP~MP > 214PP~6P, 236MK",
+          "position": "Anywhere",
+          "damage": "2950",
+          "drive": "2",
+          "super": "0",
+          "difficulty": "[2] Easy",
+          "notes": "BnB combo with full screen carry. +16 after dash.",
+          "modern": false
+        },
+        {
+          "section": "Heavy Starters",
+          "route": "4HP > 214HP~6P, 236LK",
+          "position": "Anywhere",
+          "damage": "3020",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "[1] Very Easy",
+          "notes": "Meterless BnB with full screen carry. +16 after dash.",
+          "modern": false
+        },
+        {
+          "section": "Heavy Starters",
+          "route": "4HP > 214HP~6P, 236HP",
+          "position": "Anywhere",
+          "damage": "3140",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "[1] Very Easy",
+          "notes": "Meterless BnB with full screen carry. Resets to neutral.",
+          "modern": false
+        },
+        {
+          "section": "Heavy Starters",
+          "route": "4HP > 214HP~6P, 236236P",
+          "position": "Anywhere",
+          "damage": "3500",
+          "drive": "0",
+          "super": "1",
+          "difficulty": "[1] Very Easy",
+          "notes": "SA2 can be used, but for only +30 damage.",
+          "modern": false
+        }
+      ]
+    },
+    "Ryu": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Ryu/Combos",
+      "combos": [
+        {
+          "section": "Basic Combos",
+          "route": "2LK ~ 2LP ~ 5LP > 214LK/623HP",
+          "position": "Anywhere",
+          "damage": "1190/1490",
+          "drive": "0ㅤㅤㅤㅤㅤ",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "Your basic light confirm.",
+          "modern": false
+        },
+        {
+          "section": "Basic Combos",
+          "route": "2LK ~ 2LP ~ 2LP > 214MK/236LK",
+          "position": "Anywhere",
+          "damage": "1250/1310",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "5LP does not combo into MK Tatsu or LK Donkey Kick naturally, but 2LP has slightly greater hitstun and allows this.",
+          "modern": false
+        },
+        {
+          "section": "Basic Combos",
+          "route": "2LK ~ 2LP ~ 5LP > 214KK, 623HP",
+          "position": "Corner",
+          "damage": "1950",
+          "drive": "",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "An OD extension from the same basic Light confirm vs a cornered opponent.",
+          "modern": false
+        },
+        {
+          "section": "Super Art Combo Routes",
+          "route": "236PP, 236236P",
+          "position": "Corner",
+          "damage": "2400",
+          "drive": "",
+          "super": "1",
+          "difficulty": "Medium",
+          "notes": "A corner-only juggle from OD Hadoken.",
+          "modern": false
+        },
+        {
+          "section": "Super Art Combo Routes",
+          "route": "214KK, 236236P",
+          "position": "Corner",
+          "damage": "3000",
+          "drive": "",
+          "super": "1",
+          "difficulty": "Easy",
+          "notes": "Another corner-only juggle into Super Art 1, this time from OD Tatsu.",
+          "modern": false
+        },
+        {
+          "section": "Super Art Combo Routes",
+          "route": "( 214HP OR Denjin 214P OR Counter-Hit 214LP/214MP ), 236236P",
+          "position": "Anywhere",
+          "damage": "Variable",
+          "drive": "Variable",
+          "super": "Variable",
+          "difficulty": "Variable",
+          "notes": "Ryu has numerous juggle routes following a Hashogeki launch, and Super Art 1 can fit very neatly at the end of them, occasionally as the…",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Combos",
+          "route": "PDR, 6MP, 5MP > 214MK/236MK/623HP",
+          "position": "Anywhere",
+          "damage": "2000/2160/2320",
+          "drive": "",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "This is a core part of your Drive Rush high-low strike mixup, 2MK being the other.",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Combos",
+          "route": "PDR, 2MK, 5LK > 214MK/236LK",
+          "position": "Anywhere",
+          "damage": "1440/1510",
+          "drive": "",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "The other half of the Drive Rush high-low strike mixup.",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Combos",
+          "route": "Any Medium starter > 236KK, PDR, 5MP, 6HK > 214K, safe jump",
+          "position": "Anywhere",
+          "damage": "2180/2632",
+          "drive": "x3",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "A demonstration of how PDR mid-combo can provide utility as well as expanded damage.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact And Stun Combos",
+          "route": "PC Drive Impact, 5HK, 2MK > 623HP/(Denjin 214P, PDR, 5HP > 214LP, 2HK)",
+          "position": "Anywhere",
+          "damage": "2870/3309",
+          "drive": "0 /",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "The HP Shoryuken ender represents the highest damage meterless combo available following a PC Drive Impact or Counter DI.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact And Stun Combos",
+          "route": "PC Drive Impact, 6HP, 2MP, 5LK > 236LK",
+          "position": "Anywhere",
+          "damage": "2750",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "An alternative starting route for the combo above, also meterless, but this one ends in LK Donkey Kick, allowing a safe Denjin Charge at…",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact And Stun Combos",
+          "route": "PC Drive Impact, dash, 2HP > 214MP, 623HP",
+          "position": "Corner",
+          "damage": "3000",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "A corner-only meterless Drive Impact combo that utilises MP Hashogeki to juggle the opponent and extend the combo.",
+          "modern": false
+        },
+        {
+          "section": "Modern Controls Combos",
+          "route": "2L ~ 2L ~ 5L > 623H/6S",
+          "position": "Anywhere",
+          "damage": "1490/1322",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "Your basic light confirm into H Shoryuken.",
+          "modern": true
+        },
+        {
+          "section": "Modern Controls Combos",
+          "route": "2L ~ 2L ~ 2L > 4S/(A[4S], 623H)",
+          "position": "Anywhere/Corner",
+          "damage": "1130/1830",
+          "drive": "0 /",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "Modern Ryu can only access 2LP as a chain from 2L, and can only access M Tatsu//OD Tatsu with the 4S/A[4S] input (L Tatsu and H Tatsu are…",
+          "modern": true
+        },
+        {
+          "section": "Modern Controls Combos",
+          "route": "5L ~ 5L ~ 2L > 4S",
+          "position": "Anywhere",
+          "damage": "1230",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "Due to Modern Ryu not having immediate access to 2LP, his only readily-available 4-frame normal is 5L.",
+          "modern": true
+        }
+      ]
+    },
+    "Sagat": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Sagat/Combos",
+      "combos": [
+        {
+          "section": "Basic Combos",
+          "route": "2LP ~ 2LP > 236LK",
+          "position": "Anywhere",
+          "damage": "1100",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "Better corner carry and oki than the 623MP ender.",
+          "modern": false
+        },
+        {
+          "section": "Basic Combos",
+          "route": "5LP ~ 5LP > 214LK~(6LK/6MK)",
+          "position": "Anywhere",
+          "damage": "1370 (1490)",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Nexus confirm from 2 lights (must cancel from 5LP).",
+          "modern": false
+        },
+        {
+          "section": "Basic Combos",
+          "route": "2LK ~ 5LP ~ 5LP > 623MP",
+          "position": "Anywhere",
+          "damage": "1490",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Low starter hitconfirm into a knockdown.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "PC DI, Dash, 4HP > 623[HP] ( > SA3)",
+          "position": "Anywhere",
+          "damage": "3560 (4860)",
+          "drive": "1",
+          "super": "0(3)",
+          "difficulty": "Easy",
+          "notes": "Huge meterless damage extension. Dash auto-times the 4HP which must hit while the opponent is airborne.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "PC DI, Dash, 4HP > 236HK*, 623MP ( > SA3)",
+          "position": "Anywhere",
+          "damage": "3350 (5350)",
+          "drive": "1",
+          "super": "0(3)",
+          "difficulty": "Medium",
+          "notes": "Good combination of damage and corner carry.",
+          "modern": false
+        },
+        {
+          "section": "Drive Impact",
+          "route": "PC DI, Dash, 214MK~6HK, DR~5HK (2) > 623HP",
+          "position": "Anywhere",
+          "damage": "2848",
+          "drive": "2",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "Sacrifices damage for strong corner carry and +30 oki which gives great knockdown setups.",
+          "modern": false
+        },
+        {
+          "section": "Max Damage Punishes",
+          "route": "PC 6HK, 5HK (2) > DRC~4HP > 236MP, DR~delay 4HP > 236HK*, 623MP > SA3",
+          "position": "Anywhere",
+          "damage": "6277",
+          "drive": "4",
+          "super": "3",
+          "difficulty": "Hard",
+          "notes": "2nd 4HP needs to be delayed by 1-2 frames. * requires Sweet Spot connect",
+          "modern": false
+        }
+      ]
+    },
+    "Yasmine": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Yasmine/Combos",
+      "combos": [
+        {
+          "section": "Combo Notation Guide",
+          "route": "2LP, 5LP ~ LP > 236MP ~ 6MP",
+          "position": "Anywhere",
+          "damage": "1360",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very easy",
+          "notes": "Light confirm, +30",
+          "modern": false
+        },
+        {
+          "section": "Combo Notation Guide",
+          "route": "2LP, 5LP ~ LP > Bayani 236MP ~ 6MP, 623MK",
+          "position": "Anywhere",
+          "damage": "1770",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very easy",
+          "notes": "Spends bayani for an extension, +19",
+          "modern": false
+        },
+        {
+          "section": "Combo Notation Guide",
+          "route": "5MP ~ MP > Bayani 236MP ~ 6MP, 623HK",
+          "position": "Anywhere",
+          "damage": "2220",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "5MP~MP TC juggles them high, allowing 623HK after bayani 236MP ~ 6MP",
+          "modern": false
+        }
+      ]
+    },
+    "Zangief": {
+      "source": "https://wiki.supercombo.gg/w/Street_Fighter_6/Zangief/Combos",
+      "combos": [
+        {
+          "section": "Normal Hit",
+          "route": "2LK > 2LP/5LP > PP",
+          "position": "Anywhere (close)",
+          "damage": "1470/1550",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Subject to whiffing when slightly spaced.",
+          "modern": false
+        },
+        {
+          "section": "Normal Hit",
+          "route": "2LK > 2LP > 5LP > PPP",
+          "position": "Anywhere (close)",
+          "damage": "1790 (1370)",
+          "drive": "2",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Hold 6 during PPP to improve reliability. at farther ranges only the second or even neither hit of PPP will connect",
+          "modern": false
+        },
+        {
+          "section": "Normal Hit",
+          "route": "2MP/3MP/6HP > PP",
+          "position": "Anywhere",
+          "damage": "2100/2200/2400",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Very Easy",
+          "notes": "3MP > PP is Zangief's most common hit-confirmable combo with no resources.",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "6HK, 3MP > PP",
+          "position": "Anywhere",
+          "damage": "3480",
+          "drive": "0",
+          "super": "0",
+          "difficulty": "Easy",
+          "notes": "Can opt for PPP ender for 3560 damage and better oki.",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "6HK/5HK/2HP, 3MP > PPP, tk j.360KK",
+          "position": "Corner",
+          "damage": "5160/5520",
+          "drive": "4",
+          "super": "0",
+          "difficulty": "Moderate",
+          "notes": "Most damaging punish counter combo without spending super meter. 2HP can be used as a starter to end with Sa1 instead.",
+          "modern": false
+        },
+        {
+          "section": "Punish Counter",
+          "route": "5HK, 3MP, tk j.360KK",
+          "position": "Anywhere",
+          "damage": "4100",
+          "drive": "2",
+          "super": "0",
+          "difficulty": "Moderate",
+          "notes": "Maximum range 5HK won't connect into 3MP or tk j.360kk, but can combo into other options via DR.",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush",
+          "route": "2LK~5LP/2LP > DR~2LP, 3MP > PP",
+          "position": "Anywhere",
+          "damage": "1743/1633",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "",
+          "notes": "DR~2LP can help Zangief convert longer range light pokes into a Lariat(PP) knockdown.",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush",
+          "route": "3MP > DR~2MP/2MK, 3MP > PP",
+          "position": "Anywhere",
+          "damage": "2765",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "",
+          "notes": "Zangiefs go-to DRC combo from mediums, 2MK and 2MP are largely interchangeable with the former being a low and leaves you closer while the…",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush",
+          "route": "6HP, 3MP > DR~2MP/2MK, 3MP > PP",
+          "position": "Anywhere",
+          "damage": "3462",
+          "drive": "3",
+          "super": "0",
+          "difficulty": "",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Sa2 Combos",
+          "route": "6HP > SA2",
+          "position": "Anywhere",
+          "damage": "3370",
+          "drive": "0",
+          "super": "2",
+          "difficulty": "Easy",
+          "notes": "SA2 with normal ender, for comparison purposes. Side swiches.",
+          "modern": false
+        },
+        {
+          "section": "Sa2 Combos",
+          "route": "6HP > SA2[P], dash, 3MP, tk j.360KK",
+          "position": "Anywhere",
+          "damage": "3695",
+          "drive": "2",
+          "super": "2",
+          "difficulty": "Moderate",
+          "notes": "",
+          "modern": false
+        },
+        {
+          "section": "Sa2 Combos",
+          "route": "6HP > SA2[P], dash, 3MP > SA1",
+          "position": "Anywhere",
+          "damage": "3570",
+          "drive": "0",
+          "super": "3",
+          "difficulty": "Moderate",
+          "notes": "",
+          "modern": false
+        }
+      ]
+    }
+  }
 }
