@@ -21,6 +21,7 @@ import {
   getAllCustomCombos,
   saveAllCustomCombos,
   getCharacterPublicLinks,
+  getCharacterPortraitUrl,
   getCachedSuperComboCombos,
   pullSuperComboCombos,
   getCharacterMoves
@@ -115,7 +116,13 @@ function renderAvatarHtml(charName, sizeClass = '') {
   const color = state.frameData[charName]?.stats?.color || '#38bdf8';
   const code = getFighterCode(charName);
   const cls = ['char-avatar', sizeClass].filter(Boolean).join(' ');
-  return `<span class="${cls}" style="border-color:${escapeHtml(color)}"><span class="avatar-fallback" style="background:${escapeHtml(color)}33">${escapeHtml(code)}</span></span>`;
+  return `<span class="${cls}" style="border-color:${escapeHtml(color)}">${avatarInnerHtml(charName, color, code)}</span>`;
+}
+
+// 3-letter badge underneath; the headshot covers it once it loads, and is removed if it fails (e.g. offline).
+function avatarInnerHtml(charName, color, code) {
+  const url = getCharacterPortraitUrl(charName);
+  return `<span class="avatar-fallback" style="background:${escapeHtml(color)}33">${escapeHtml(code)}</span><img src="${escapeHtml(url)}" alt="" loading="lazy" decoding="async" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" />`;
 }
 
 // Categorize moves cleanly for pocket lookup
@@ -250,7 +257,7 @@ function renderStatusAndHeader() {
   const color = stats.color || '#38bdf8';
   els.activeCharAvatar.className = 'char-avatar';
   els.activeCharAvatar.style.borderColor = color;
-  els.activeCharAvatar.innerHTML = `<span class="avatar-fallback" style="background:${escapeHtml(color)}33">${escapeHtml(getFighterCode(state.activeChar))}</span>`;
+  els.activeCharAvatar.innerHTML = avatarInnerHtml(state.activeChar, color, getFighterCode(state.activeChar));
   els.activeCharName.textContent = state.activeChar;
   els.activeCharMeta.textContent = `${stats.health || '10000'} HP · ${stats.fastestNormal || '4f'} jab`;
 

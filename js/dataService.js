@@ -23,6 +23,16 @@ const SUPERCOMBO_SLUGS = {
 };
 
 
+// Fighter headshots (200x200 PNG) from the FAT project, named exactly like the
+// frame data keys. Loaded by link, not copied into this repo, since the art is Capcom's.
+const PORTRAIT_BASE =
+  'https://raw.githubusercontent.com/D4RKONION/FAT/main/public/assets/images/characters/sf6/';
+
+export function getCharacterPortraitUrl(charName) {
+  if (!charName) return '';
+  return `${PORTRAIT_BASE}${encodeURIComponent(charName)}.png`;
+}
+
 function openDb() {
   return new Promise((resolve, reject) => {
     if (!('indexedDB' in window)) {

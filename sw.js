@@ -1,4 +1,5 @@
-const CACHE_NAME = 'sf6-pocket-v3';
+const CACHE_NAME = 'sf6-pocket-v4';
+const IMG_CACHE = 'sf6-pocket-portraits-v1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -25,7 +26,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME)
+          .filter((k) => k !== CACHE_NAME && k !== IMG_CACHE)
           .map((k) => caches.delete(k))
       )
     )
@@ -38,6 +39,26 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+
+  // Fighter headshots: cache-first so they keep working offline
+  if (
+    url.hostname === 'raw.githubusercontent.com' &&
+    url.pathname.includes('/public/assets/images/characters/sf6/')
+  ) {
+    event.respondWith(
+      caches.open(IMG_CACHE).then((cache) =>
+        cache.match(req).then(
+          (cached) =>
+            cached ||
+            fetch(req).then((res) => {
+              if (res && res.status === 200) cache.put(req, res.clone());
+              return res;
+            })
+        )
+      )
+    );
+    return;
+  }
 
   // Other external APIs (GitHub raw, SuperCombo Wiki): network-first
   if (url.origin !== self.location.origin) {
