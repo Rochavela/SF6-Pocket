@@ -190,8 +190,12 @@ function moveInfoText(move) {
 
 // Normals often mention partial invincibility in notes (e.g. a 1f leg hurtbox);
 // only flag real reversal-style moves.
+// Notes like "projectile invincible hurtbox extension" describe a hurtbox detail,
+// not a reversal, so lines about hurtboxes don't count.
 function hasInvuln(move) {
-  return move.moveType !== 'normal' && /invincib|invuln/i.test(moveInfoText(move));
+  if (move.moveType === 'normal') return false;
+  if (/invincib|invuln/i.test(move.moveName)) return true;
+  return (move.extraInfo || []).some((line) => /invincib|invuln/i.test(line) && !/hurtbox/i.test(line));
 }
 
 function hasArmor(move) {
@@ -321,9 +325,9 @@ function renderStatusAndHeader() {
 function renderCategories(moves) {
   const extraStances = [...new Set(moves.map((m) => m._stance).filter((s) => s && s !== 'normal'))];
   const cats = [
-    { id: 'all', label: 'All' },
+    { id: 'all', label: 'All Moves' },
     { id: 'normal', label: 'Normals' },
-    { id: 'unique', label: 'Unique / TC' },
+    { id: 'unique', label: 'Command Normals' },
     { id: 'special', label: 'Specials' },
     { id: 'super', label: 'Supers' },
     { id: 'throw_drive', label: 'Throws & Drive' },
@@ -334,11 +338,20 @@ function renderCategories(moves) {
     state.activeCategory = 'all';
   }
 
+  const counts = {};
+  for (const m of moves) {
+    const bucket = getMoveBucket(m);
+    counts[bucket] = (counts[bucket] || 0) + 1;
+  }
+  counts.all = moves.length;
+
   els.moveCategoryBar.innerHTML = cats
+    .filter((c) => c.id === 'all' || counts[c.id])
     .map(
       (c) => `
       <button class="cat-btn ${state.activeCategory === c.id ? 'active' : ''}" data-cat="${escapeHtml(c.id)}" type="button">
-        ${escapeHtml(c.label)}
+        <span class="cat-label">${escapeHtml(c.label)}</span>
+        <span class="cat-count">${counts[c.id] || 0}</span>
       </button>
     `
     )
