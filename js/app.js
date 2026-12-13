@@ -197,8 +197,13 @@ function hasInvuln(move) {
   return (move.extraInfo || []).some((line) => /invincib|invuln/i.test(line) && !/hurtbox/i.test(line));
 }
 
+// Only real armor ("1 hit of armor on frames 1-8", "gains armor"), not
+// "Armor Break" or notes about beating someone else's armor.
+const ARMOR_RE = /\b(\d+|one|two|three|a)[- ]hits? of armor\b|\bgains? (\d+[- ]hits? of )?armor\b|\bhas (\d+[- ]hits? of )?armor\b|\barmor on frames?\b/i;
+
 function hasArmor(move) {
-  return /armor/i.test(moveInfoText(move));
+  if (move.moveType === 'drive') return false;
+  return (move.extraInfo || []).some((line) => ARMOR_RE.test(line));
 }
 
 function matchesFilterChips(move) {

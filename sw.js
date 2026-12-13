@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sf6-pocket-v7';
+const CACHE_NAME = 'sf6-pocket-v8';
 const IMG_CACHE = 'sf6-pocket-portraits-v1';
 const APP_SHELL = [
   './',
