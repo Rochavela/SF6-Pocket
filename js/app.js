@@ -563,8 +563,8 @@ function renderCustomComboCard(c) {
 }
 
 function renderDriveBars(drive) {
-  const n = Number.parseFloat(drive);
-  if (!Number.isFinite(n)) return escapeHtml(drive || '—');
+  if (!/^\d+(\.\d+)?$/.test(String(drive ?? '').trim())) return escapeHtml(drive || '—');
+  const n = Number(drive);
   if (n === 0) return '0';
   const full = Math.floor(n);
   const half = n - full >= 0.5;
