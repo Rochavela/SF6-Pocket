@@ -87,6 +87,7 @@ export function cleanWikitext(text, { lineBreak = ' ' } = {}) {
     .replace(/<[^>]+>/g, '')
     .replace(/'''?/g, '')
     .replace(/&nbsp;/g, ' ')
+    .replace(/[\u3164\u200b\u00a0]/g, ' ')
     .replace(/[ \t]+/g, ' ')
     .replace(/\s*\n\s*/g, lineBreak)
     .trim();
@@ -106,40 +107,137 @@ function prettySection(heading) {
     .replace(/\bSa\b/g, 'SA')
     .replace(/\bDi\b/g, 'DI')
     .replace(/\bDr\b/g, 'DR')
-    .replace(/\bOd\b/g, 'OD');
+    .replace(/\bOd\b/g, 'OD')
+    .replace(/\bBnb'?s?\b/g, 'BnBs')
+    .replace(/\bPc\b/g, 'PC')
+    .replace(/\bCh\b/g, 'CH');
+}
+
+// Drive cost is written as repeated {{drive sf6}} icons, "{{drive sf6}}x3",
+// a plain number, "-", or text like "-3 Drive".
+export function parseDrive(raw) {
+  const text = String(raw ?? '');
+  const icons = (text.match(/\{\{\s*drive sf6\s*\}\}/gi) || []).length;
+  const times = text.match(/\}\}\s*x\s*(\d+(?:\.\d+)?)/i);
+  if (icons) return String(times ? Number(times[1]) * icons : icons);
+  const plain = cleanWikitext(text);
+  const num = plain.match(/^-?\s*(\d+(?:\.\d+)?(?:\s*-\s*\d+)?)\s*(?:drive|bars?)?$/i);
+  if (num) return num[1].replace(/\s+/g, '');
+  if (/^[-–—]?$/.test(plain)) return '0';
+  return plain;
+}
+
+function headingAt(headings, pos) {
+  return [...headings].reverse().find((x) => x.index < pos)?.title || 'Combos';
+}
+
+function makeItem(heading, fields) {
+  const route = cleanWikitext(fields.combo, { lineBreak: ' / ' }).replace(/\s*\/\s*\.\.\.\s*$/, '');
+  if (!route || route.length > 160) return null;
+  return {
+    section: prettySection(heading),
+    route,
+    position: cleanWikitext(fields.position),
+    damage: cleanWikitext(fields.damage, { lineBreak: ' / ' }),
+    drive: parseDrive(fields.drive),
+    super: cleanWikitext(fields.super).replace(/^[-–—]$/, '0'),
+    difficulty: cleanWikitext(fields.difficulty),
+    notes: shorten(cleanWikitext(fields.notes), NOTE_MAX),
+    modern: /modern/i.test(heading)
+  };
+}
+
+// {{Name | a = .. | b = ..}} templates, in page order
+function templateItems(wikitext, name, headings, toFields) {
+  const out = [];
+  const re = new RegExp(`\\{\\{\\s*${name}\\b`, 'g');
+  let m;
+  while ((m = re.exec(wikitext))) {
+    const end = templateEnd(wikitext, m.index);
+    if (end === -1) break;
+    const params = splitParams(wikitext.slice(m.index + 2, end - 2));
+    const item = makeItem(headingAt(headings, m.index), toFields(params));
+    if (item) out.push({ pos: m.index, item });
+    re.lastIndex = end;
+  }
+  return out;
+}
+
+// Splits a table row on "||" outside templates and links.
+function splitCells(row) {
+  const cells = [];
+  let depth = 0;
+  let current = '';
+  for (let i = 0; i < row.length; i++) {
+    const two = row.slice(i, i + 2);
+    if (two === '{{' || two === '[[') { depth++; current += two; i++; continue; }
+    if (two === '}}' || two === ']]') { depth--; current += two; i++; continue; }
+    if (two === '||' && depth === 0) { cells.push(current); current = ''; i++; continue; }
+    current += row[i];
+  }
+  cells.push(current);
+  // drop "style=..." cell attributes ("style="x" | value")
+  return cells.map((c) => c.replace(/^\s*[a-z-]+\s*=\s*"[^"]*"\s*\|(?!\|)/i, '').trim());
+}
+
+const COLUMN_NAMES = [
+  ['combo', /^(combo|route|recipe)/i],
+  ['drive', /^(d|drive|dg|drive gauge)$/i],
+  ['super', /^(s|sa|super|super art|meter)$/i],
+  ['damage', /^(damage|dmg)/i],
+  ['difficulty', /^(difficulty|diff)/i],
+  ['position', /^(position|location|pos)/i],
+  ['notes', /^(notes?|comments?|description)/i]
+];
+
+// Plain {| class="wikitable" |} tables with a "Combo" column
+function tableItems(wikitext, headings) {
+  const out = [];
+  const re = /\{\|[^\n]*\n([\s\S]*?)\n\|\}/g;
+  let m;
+  while ((m = re.exec(wikitext))) {
+    const rows = m[1].split(/\n\|-[^\n]*/);
+    let columns = null;
+    for (const rawRow of rows) {
+      const row = rawRow.trim();
+      if (!row || row.startsWith('|+')) continue;
+      if (row.startsWith('!')) {
+        const names = row.replace(/^!/, '').split(/!!|\n!/).map((h) => cleanWikitext(h.replace(/^[^|]*\|(?!\|)/, (x) => (x.includes('=') ? '' : x))));
+        columns = names.map((n) => (COLUMN_NAMES.find(([, r]) => r.test(n.trim())) || [null])[0]);
+        continue;
+      }
+      if (!columns || !columns.includes('combo')) continue;
+      const cells = splitCells(row.replace(/^\|/, '').replace(/\n\|/g, '||'));
+      const fields = {};
+      columns.forEach((key, i) => {
+        if (key && cells[i] !== undefined && fields[key] === undefined) fields[key] = cells[i];
+      });
+      const item = makeItem(headingAt(headings, m.index), fields);
+      if (item) out.push({ pos: m.index, item });
+    }
+  }
+  return out;
 }
 
 export function parseCombos(wikitext) {
-  const items = [];
   const headingRe = /^==+\s*(.*?)\s*==+\s*$/gm;
   const headings = [];
   let h;
   while ((h = headingRe.exec(wikitext))) headings.push({ index: h.index, title: cleanWikitext(h[1]) });
 
-  const marker = '{{SF6-ComboTableItem';
-  let pos = 0;
-  while ((pos = wikitext.indexOf(marker, pos)) !== -1) {
-    const end = templateEnd(wikitext, pos);
-    if (end === -1) break;
-    const params = splitParams(wikitext.slice(pos + 2, end - 2));
-    const heading = [...headings].reverse().find((x) => x.index < pos)?.title || 'Combos';
-    const route = cleanWikitext(params.combo, { lineBreak: ' / ' });
-    if (route) {
-      items.push({
-        section: prettySection(heading),
-        route,
-        position: cleanWikitext(params.position),
-        damage: cleanWikitext(params.damage),
-        drive: cleanWikitext(params.drive),
-        super: cleanWikitext(params.super),
-        difficulty: cleanWikitext(params.difficulty),
-        notes: shorten(cleanWikitext(params.notes), NOTE_MAX),
-        modern: /modern/i.test(heading)
-      });
-    }
-    pos = end;
-  }
-  return items;
+  const found = [
+    ...templateItems(wikitext, 'SF6-ComboTableItem', headings, (p) => p),
+    ...templateItems(wikitext, 'TheoryBox', headings, (p) => ({
+      combo: p.recipe,
+      damage: p.damage,
+      drive: /drive/i.test(p.meter || '') ? p.meter : '',
+      super: /super/i.test(p.meter || '') ? p.meter.replace(/super.*/i, '') : '',
+      difficulty: p.difficulty,
+      notes: p.oneliner || p.title
+    })),
+    ...tableItems(wikitext, headings)
+  ];
+  return found.sort((a, b) => a.pos - b.pos).map((x) => x.item);
 }
 
 // A few from each section, up to PER_FIGHTER, so every fighter gets a short list.
