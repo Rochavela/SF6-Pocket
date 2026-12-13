@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sf6-pocket-v4';
+const CACHE_NAME = 'sf6-pocket-v5';
 const IMG_CACHE = 'sf6-pocket-portraits-v1';
 const APP_SHELL = [
   './',
@@ -16,7 +16,11 @@ const APP_SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    // cache: 'reload' skips the browser's HTTP cache (GitHub Pages caches files
+    // for 10 minutes), so a new version never gets filled with old files.
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_SHELL.map((u) => new Request(u, { cache: 'reload' }))))
   );
   self.skipWaiting();
 });
@@ -66,20 +70,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Local app shell & bundled JSON: cache-first with background refresh
+  // Local files: network-first so a new release shows on the next open.
+  // The cached copy is only used when offline.
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-          }
-          return res;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
-    })
+    fetch(req, { cache: 'no-cache' })
+      .then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
   );
 });
