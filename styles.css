@@ -1365,3 +1365,31 @@ button {
     font-size: 0.86rem;
   }
 }
+
+/* Move screenshot in the move detail sheet */
+.move-shot {
+  flex-shrink: 0;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f141e;
+  border: 1px solid var(--border);
+}
+
+.move-shot img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background: #0f141e;
+}
+
+.move-shot figcaption {
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.move-shot figcaption a {
+  color: var(--accent);
+}

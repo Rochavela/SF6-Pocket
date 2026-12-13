@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sf6-pocket-v5';
+const CACHE_NAME = 'sf6-pocket-v6';
 const IMG_CACHE = 'sf6-pocket-portraits-v1';
 const APP_SHELL = [
   './',
@@ -8,6 +8,7 @@ const APP_SHELL = [
   './js/notation.js',
   './js/dataService.js',
   './js/app.js',
+  './js/moveImages.js',
   './data/SF6FrameData.json',
   './data/combos.json',
   './icons/icon-192.png',
