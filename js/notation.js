@@ -29,9 +29,14 @@ const CLASSIC_MOTION_MAP = [
   [/hcb/gi, '→↘↓↙←'],
   [/360/g, '↻'],
   [/720/g, '↻↻'],
-  [/\[b\],f/gi, '[←]→'],
-  [/\[d\],u/gi, '[↓]↑'],
-  [/b,f,b,f/gi, '←→←→'],
+  // Charge moves: the first direction is held, written as [←] and drawn as a
+  // yellow "hold" arrow. FAT writes them as "b,f", "d,u", "[b],f" or "b,f,b,f".
+  [/\[b\],\s*f/gi, '[←]→'],
+  [/\[d\],\s*u/gi, '[↓]↑'],
+  [/(^|[\s>/(+])b,f,b,f(?=[\s+])/g, '$1[←]→←→'],
+  [/(^|[\s>/(+])b,f,b(?=[\s+])/g, '$1[←]→←'],
+  [/(^|[\s>/(+])b,f(?=[\s+(]|$)/g, '$1[←]→'],
+  [/(^|[\s>/(+])d,u(?=[\s+(]|$)/g, '$1[↓]↑'],
   [/f,f/gi, '→→'],
   [/b,b/gi, '←←'],
   [/d,d/gi, '↓↓'],
@@ -154,7 +159,16 @@ const ARROW_SVG =
 
 function renderPlainSegment(text) {
   let out = '';
-  for (const ch of String(text)) {
+  const chars = [...String(text)];
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    // "[←]" = hold this direction to charge
+    if (ch === '[' && ARROW_ANGLES[chars[i + 1]] && chars[i + 2] === ']') {
+      const [angle, label] = ARROW_ANGLES[chars[i + 1]];
+      out += `<span class="dir-key dir-charge" style="--dir-angle:${angle}deg" role="img" aria-label="hold ${label} to charge">${ARROW_SVG}</span>`;
+      i += 2;
+      continue;
+    }
     const arrow = ARROW_ANGLES[ch];
     if (arrow) {
       out += `<span class="dir-key" style="--dir-angle:${arrow[0]}deg" role="img" aria-label="${arrow[1]}">${ARROW_SVG}</span>`;
