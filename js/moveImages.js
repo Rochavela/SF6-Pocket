@@ -37,11 +37,31 @@ export function moveFileSlug(numCmd) {
     .replace(/[^a-z0-9_.]/g, '');
 }
 
+// Specials are often uploaded once without the strength, e.g. "623lp" is
+// filed as "SF6_Ryu_623p.png". OD versions ("pp"/"kk") keep their own name.
+function strengthlessSlug(slug) {
+  const generic = slug.replace(/^(\d{2,})[lmh]([pk])$/, '$1$2');
+  return generic !== slug ? generic : '';
+}
+
 export function getMoveImageCandidates(charName, move) {
   const slug = moveFileSlug(move?.numCmd);
   if (!charName || !slug) return [];
-  const base = `SF6_${filePrefix(charName)}_${slug}`;
-  return [`${base}.png`, `${base}_hitbox.png`, `${base}_hitbox_1.png`, `${base}_1.png`].map(fileUrl);
+  const prefix = `SF6_${filePrefix(charName)}_`;
+  const exact = prefix + slug;
+  const generic = strengthlessSlug(slug) ? prefix + strengthlessSlug(slug) : '';
+  const names = [
+    `${exact}.png`,
+    `${exact}_hitbox.png`,
+    generic && `${generic}.png`,
+    generic && `${generic}_hitbox.png`,
+    `${exact}_hitbox_1.png`,
+    generic && `${generic}_hitbox_1.png`,
+    `${exact}_1.png`,
+    `${exact}_hitbox_preview.png`,
+    generic && `${generic}_hitbox_preview.png`
+  ].filter(Boolean);
+  return names.map(fileUrl);
 }
 
 function fileUrl(fileName) {
