@@ -95,7 +95,7 @@ const NUMPAD_TO_CLASSIC = [
   [/\[2\]8/g, '[↓]↑'],
   [/22(?=[LPKMA])/g, '↓↓'],
   [/\b5(LP|MP|HP|LK|MK|HK|P|K)\b/g, '$1'],
-  [/\b2(LP|MP|HP|LK|MK|HK|P|K)\b/g, 'cr.$1'],
+  [/\b2(LP|MP|HP|LK|MK|HK|P|K)\b/g, '↓+$1'],
   [/\b6(LP|MP|HP|LK|MK|HK)\b/g, '→+$1'],
   [/\b4(LP|MP|HP|LK|MK|HK)\b/g, '←+$1'],
   [/\b3(LP|MP|HP|LK|MK|HK)\b/g, '↘+$1'],

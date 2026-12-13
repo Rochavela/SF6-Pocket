@@ -19,7 +19,8 @@ Opening `index.html` straight from disk won't work, because browsers block loadi
 
 - `data/SF6FrameData.json`: frame data from the community [FAT project](https://github.com/D4RKONION/FAT). The in-app **Sync** button pulls the newest copy from GitHub after a patch.
 - Fighter headshots load from the FAT project on GitHub (not stored in this repo) and are cached for offline use once seen. If one can't load, the fighter's 3-letter badge shows instead.
-- `data/combos.json`: starter combos for 26 fighters. These have **not been verified**, so the app labels them and links to SuperCombo. Test them in Training Mode before trusting them.
+- `data/sc-combos.json`: a short list of combos per fighter (damage, Drive and Super cost, a one-line tip) from the [SuperCombo Wiki](https://wiki.supercombo.gg/). A GitHub Action (`.github/workflows/supercombo-combos.yml`) refreshes it every Monday; run it by hand from the Actions tab any time.
+- `data/combos.json`: older starter combos, **not verified**, only shown for fighters SuperCombo has no combo page for.
 
 ## Files
 

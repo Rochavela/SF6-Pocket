@@ -22,8 +22,7 @@ import {
   saveAllCustomCombos,
   getCharacterPublicLinks,
   getCharacterPortraitUrl,
-  getCachedSuperComboCombos,
-  pullSuperComboCombos,
+  loadSuperComboCombos,
   getCharacterMoves
 } from './dataService.js';
 import { getMoveImageCandidates, getWikiFrameDataUrl } from './moveImages.js';
@@ -32,7 +31,7 @@ const state = {
   frameData: {},
   curatedCombos: {},
   customCombos: getAllCustomCombos(),
-  superComboCache: {},
+  superCombo: {},
   characters: [],
   activeChar: getSavedActiveChar(),
   pinnedMains: getPinnedMains(),
@@ -65,9 +64,7 @@ const els = {
   movesCountMeta: document.getElementById('movesCountMeta'),
   movesList: document.getElementById('movesList'),
   combosSubtitle: document.getElementById('combosSubtitle'),
-  superComboStatus: document.getElementById('superComboStatus'),
   combosContainer: document.getElementById('combosContainer'),
-  pullSuperComboBtn: document.getElementById('pullSuperComboBtn'),
   addComboBtn: document.getElementById('addComboBtn'),
   punishAttackerSelect: document.getElementById('punishAttackerSelect'),
   punishDefenderSelect: document.getElementById('punishDefenderSelect'),
@@ -532,81 +529,114 @@ function openMoveDetail(stance, key) {
   els.moveModal.classList.remove('hidden');
 }
 
+function renderComboRouteHtml(route) {
+  return renderColoredInputHtml(formatComboRoute(route, state.notation));
+}
+
+function renderCustomComboCard(c) {
+  return `
+    <article class="combo-card">
+      <div class="combo-card-top">
+        <div>
+          <span class="tag">${escapeHtml(c.category)}</span>
+          <div class="combo-title">${escapeHtml(c.title)}</div>
+        </div>
+        <div class="combo-badges">
+          ${c.dmg ? `<span class="combo-stat"><small>Damage</small><strong>${escapeHtml(c.dmg)}</strong></span>` : ''}
+          ${c.cost ? `<span class="combo-stat"><small>Cost</small><strong>${escapeHtml(c.cost)}</strong></span>` : ''}
+          ${
+            c._custom
+              ? `<button class="icon-btn" style="width:28px;height:28px;font-size:0.8rem;" data-del-combo="${escapeHtml(c.id)}" title="Delete custom combo" type="button">✕</button>`
+              : ''
+          }
+        </div>
+      </div>
+      <div class="combo-route">${renderComboRouteHtml(c.route)}</div>
+      ${c.notes ? `<div class="combo-note">${escapeHtml(c.notes)}</div>` : ''}
+      ${
+        c._unverified
+          ? `<div class="combo-note unverified">⚠ Unverified, test in Training Mode. <a href="${c._wikiUrl}" target="_blank" rel="noopener">Check on SuperCombo ↗</a></div>`
+          : ''
+      }
+    </article>
+  `;
+}
+
+function renderDriveBars(drive) {
+  const n = Number.parseFloat(drive);
+  if (!Number.isFinite(n)) return escapeHtml(drive || '—');
+  if (n === 0) return '0';
+  const full = Math.floor(n);
+  const half = n - full >= 0.5;
+  return `<span class="drive-bars" aria-label="${n} drive bars">${'<i></i>'.repeat(Math.min(full, 6))}${half ? '<i class="half"></i>' : ''}</span>`;
+}
+
+function renderSuperComboCard(c, sourceUrl) {
+  const meta = [c.position, c.difficulty].filter(Boolean).map(escapeHtml).join(' · ');
+  return `
+    <article class="combo-card sc-combo">
+      <div class="combo-card-top">
+        <span class="tag">${escapeHtml(c.section)}</span>
+        ${meta ? `<span class="combo-meta">${meta}</span>` : ''}
+      </div>
+      <div class="combo-route">${renderComboRouteHtml(c.route)}</div>
+      <div class="combo-stats">
+        <span class="combo-stat"><small>Damage</small><strong>${escapeHtml(c.damage || '—')}</strong></span>
+        <span class="combo-stat"><small>Drive</small><strong>${renderDriveBars(c.drive)}</strong></span>
+        <span class="combo-stat"><small>Super</small><strong>${escapeHtml(c.super || '0')}</strong></span>
+      </div>
+      ${c.notes ? `<div class="combo-note">${escapeHtml(c.notes)}</div>` : ''}
+      <div class="combo-source"><a href="${sourceUrl}" target="_blank" rel="noopener">From SuperCombo Wiki ↗</a></div>
+    </article>
+  `;
+}
+
 async function renderCombos() {
   const charName = state.activeChar;
-  els.combosSubtitle.textContent = `${charName} · Auto-formatted in ${state.notation} notation`;
+  const wikiCombosUrl = getCharacterPublicLinks(charName)[0].links[2].url;
+  const sc = state.superCombo[charName];
+  const q = state.searchQuery.trim().toLowerCase();
+  const matches = (text) => !q || text.toLowerCase().includes(q);
 
-  if (!state.superComboCache[charName]) {
-    const cached = await getCachedSuperComboCombos(charName);
-    if (cached.length) state.superComboCache[charName] = cached;
+  const custom = (state.customCombos[charName] || [])
+    .map((c) => ({ ...c, _custom: true }))
+    .filter((c) => matches(`${c.category} ${c.title} ${c.route} ${c.notes}`));
+
+  let html = custom.map(renderCustomComboCard).join('');
+
+  if (sc && sc.combos.length) {
+    // Modern players see the Modern routes when SuperCombo has them
+    const wantModern = state.notation === 'modern' && sc.combos.some((c) => c.modern);
+    const list = sc.combos
+      .filter((c) => c.modern === wantModern)
+      .filter((c) => matches(`${c.section} ${c.route} ${c.notes}`));
+    els.combosSubtitle.textContent = `${charName} · ${list.length} combos from SuperCombo Wiki`;
+    html += list.map((c) => renderSuperComboCard(c, sc.source)).join('');
+  } else {
+    // No SuperCombo snapshot for this fighter yet: fall back to the bundled (unverified) list
+    const curated = (state.curatedCombos[charName] || [])
+      .map((c) => ({ ...c, _unverified: true, _wikiUrl: wikiCombosUrl }))
+      .filter((c) => matches(`${c.category} ${c.title} ${c.route} ${c.notes}`));
+    els.combosSubtitle.textContent = `${charName} · Auto-formatted in ${state.notation} notation`;
+    if (!curated.length && !q) {
+      html += `
+        <div class="card">
+          <strong>No combos for ${escapeHtml(charName)} yet</strong>
+          <p class="muted">Check the <a href="${wikiCombosUrl}" target="_blank" rel="noopener">SuperCombo combo page ↗</a> and save the ones you use with + Add Combo.</p>
+        </div>
+      `;
+    }
+    html += curated.map(renderCustomComboCard).join('');
   }
 
-  const custom = state.customCombos[charName] || [];
-  const curated = state.curatedCombos[charName] || [];
-  const scCombos = state.superComboCache[charName] || [];
-  const wikiCombosUrl = getCharacterPublicLinks(charName)[0].links[2].url;
-  const starters = curated.map((c) => ({ ...c, _unverified: true }));
-
-  const q = state.searchQuery.trim().toLowerCase();
-  const combined = [
-    ...custom.map((c) => ({ ...c, _custom: true })),
-    ...starters,
-    ...scCombos
-  ].filter((c) => {
-    if (!q) return true;
-    return `${c.category} ${c.title} ${c.route} ${c.notes}`.toLowerCase().includes(q);
-  });
-
-  const emptyNotice = curated.length
-    ? ''
-    : `
-      <div class="card">
-        <strong>No bundled combos for ${escapeHtml(charName)} yet</strong>
-        <p class="muted">Check the <a href="${wikiCombosUrl}" target="_blank" rel="noopener">SuperCombo combo page ↗</a> and save the ones you use with + Add Combo.</p>
-      </div>
-    `;
-
-  if (!combined.length) {
-    els.combosContainer.innerHTML = emptyNotice || `
+  els.combosContainer.innerHTML =
+    html ||
+    `
       <div class="card">
         <strong>No matching combos</strong>
         <p class="muted">Clear search or add your own combo with + Add Combo.</p>
       </div>
     `;
-    return;
-  }
-
-  els.combosContainer.innerHTML = emptyNotice + combined
-    .map((c) => {
-      const formattedRoute = formatComboRoute(c.route, state.notation);
-      return `
-        <article class="combo-card">
-          <div class="combo-card-top">
-            <div>
-              <span class="tag">${escapeHtml(c.category)}</span>
-              <div style="margin-top:4px;"><strong>${escapeHtml(c.title)}</strong></div>
-            </div>
-            <div class="combo-badges">
-              ${c.dmg ? `<span class="tag cancel">${escapeHtml(c.dmg)} dmg</span>` : ''}
-              ${c.cost ? `<span class="tag low">${escapeHtml(c.cost)}</span>` : ''}
-              ${
-                c._custom
-                  ? `<button class="icon-btn" style="width:28px;height:28px;font-size:0.8rem;" data-del-combo="${escapeHtml(c.id)}" title="Delete custom combo" type="button">✕</button>`
-                  : ''
-              }
-            </div>
-          </div>
-          <div class="combo-route">${renderColoredInputHtml(formattedRoute)}</div>
-          ${c.notes ? `<div class="combo-note">${escapeHtml(c.notes)}</div>` : ''}
-          ${
-            c._unverified
-              ? `<div class="combo-note unverified">⚠ Unverified, test in Training Mode. <a href="${wikiCombosUrl}" target="_blank" rel="noopener">Check on SuperCombo ↗</a></div>`
-              : ''
-          }
-        </article>
-      `;
-    })
-    .join('');
 }
 
 function renderPunishFinder() {
@@ -759,7 +789,6 @@ function selectCharacter(name) {
   state.activeChar = name;
   state.punishDefender = name;
   saveActiveChar(name);
-  els.superComboStatus.classList.add('hidden');
   renderAll();
 }
 
@@ -948,25 +977,6 @@ function attachEvents() {
     showToast('Deleted custom combo');
   });
 
-  els.pullSuperComboBtn.addEventListener('click', async () => {
-    const charName = state.activeChar;
-    els.superComboStatus.textContent = `Pulling ${charName} combos from SuperCombo Wiki...`;
-    els.superComboStatus.classList.remove('hidden');
-    try {
-      const { combos, page } = await pullSuperComboCombos(charName);
-      if (combos.length) {
-        state.superComboCache[charName] = combos;
-        els.superComboStatus.textContent = `Pulled ${combos.length} routes from ${page} (cached offline).`;
-        renderCombos();
-      } else {
-        els.superComboStatus.textContent = `No structured combo rows parsed from ${page}. Open Wiki Combos link above for full notes.`;
-      }
-    } catch {
-      els.superComboStatus.textContent =
-        'SuperCombo blocks direct pulls from other sites right now. Use the Wiki Combos link at the top to open the page instead.';
-    }
-  });
-
   // Punish Finder controls
   els.punishAttackerSelect.addEventListener('change', () => {
     state.punishAttacker = els.punishAttackerSelect.value;
@@ -1085,9 +1095,10 @@ async function init() {
   }
 
   try {
-    const [{ data }, curated] = await Promise.all([loadFrameData(), loadCuratedCombos()]);
+    const [{ data }, curated, superCombo] = await Promise.all([loadFrameData(), loadCuratedCombos(), loadSuperComboCombos()]);
     state.frameData = data;
     state.curatedCombos = curated;
+    state.superCombo = superCombo;
     state.characters = Object.keys(data).sort();
 
     if (!state.frameData[state.activeChar]) {

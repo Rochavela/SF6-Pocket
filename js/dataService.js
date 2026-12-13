@@ -92,6 +92,18 @@ export async function loadFrameData() {
   return { data, source: 'bundled' };
 }
 
+// Weekly snapshot of SuperCombo combos (built by scripts/supercombo-combos.mjs).
+export async function loadSuperComboCombos() {
+  try {
+    const res = await fetch('./data/sc-combos.json');
+    if (!res.ok) return {};
+    const json = await res.json();
+    return json && json.fighters ? json.fighters : {};
+  } catch {
+    return {};
+  }
+}
+
 export async function loadCuratedCombos() {
   try {
     const res = await fetch('./data/combos.json');
@@ -213,99 +225,6 @@ export function getCharacterPublicLinks(charName) {
       ]
     }
   ];
-}
-
-export async function getCachedSuperComboCombos(charName) {
-  const cached = await idbGet(`sc_combos_${charName}`);
-  return Array.isArray(cached) ? cached : [];
-}
-
-/**
- * Fetches character combos from SuperCombo MediaWiki API (CORS-enabled with origin=*)
- * and extracts concise combo strings into Pocket Combo cards.
- */
-export async function pullSuperComboCombos(charName) {
-  const scSlug = SUPERCOMBO_SLUGS[charName] || charName.replace(/\s+/g, '_');
-  const pagesToTry = [
-    `Street_Fighter_6/${scSlug}/Combos`,
-    `Street_Fighter_6/${scSlug}`
-  ];
-
-  let html = '';
-  let usedPage = '';
-  for (const page of pagesToTry) {
-    const apiUrl = `https://wiki.supercombo.gg/api.php?action=parse&page=${encodeURIComponent(page)}&prop=text&format=json&origin=*`;
-    const res = await fetch(apiUrl);
-    if (!res.ok) continue;
-    const payload = await res.json();
-    if (payload?.parse?.text?.['*']) {
-      html = payload.parse.text['*'];
-      usedPage = page;
-      break;
-    }
-  }
-
-  if (!html) {
-    throw new Error('SuperCombo page unavailable or blocked.');
-  }
-
-  const doc = new DOMParser().parseFromString(html, 'text/html');
-  const extracted = [];
-  const seen = new Set();
-
-  // Extract from wiki tables (common for Combo pages)
-  doc.querySelectorAll('table tr').forEach((tr) => {
-    const cells = Array.from(tr.querySelectorAll('td')).map((td) =>
-      td.textContent.replace(/\s+/g, ' ').trim()
-    );
-    if (cells.length >= 2 && cells[0].length > 5 && /[>~]|xx|LP|MP|HP|LK|MK|HK|SA/i.test(cells[0])) {
-      const route = cells[0];
-      if (seen.has(route)) return;
-      seen.add(route);
-      extracted.push({
-        id: `sc-${extracted.length}`,
-        category: 'SuperCombo Wiki',
-        title: cells[2] ? cells[2].slice(0, 48) : 'Wiki Route',
-        route,
-        dmg: /^\d{3,4}/.test(cells[1]) ? cells[1] : '',
-        cost: '',
-        notes: cells.slice(1).filter(Boolean).join(' · ').slice(0, 140),
-        source: 'SuperCombo'
-      });
-    }
-  });
-
-  // Also check <li> elements containing combo notation if few table rows found
-  if (extracted.length < 4) {
-    doc.querySelectorAll('li').forEach((li) => {
-      const txt = li.textContent.replace(/\s+/g, ' ').trim();
-      if (
-        txt.length >= 10 &&
-        txt.length <= 160 &&
-        />/.test(txt) &&
-        /(LP|MP|HP|LK|MK|HK|SA[123]|DRC|DR)/i.test(txt)
-      ) {
-        if (seen.has(txt)) return;
-        seen.add(txt);
-        extracted.push({
-          id: `sc-${extracted.length}`,
-          category: 'SuperCombo Wiki',
-          title: 'Wiki Combo',
-          route: txt,
-          dmg: '',
-          cost: '',
-          notes: `Pulled from ${usedPage}`,
-          source: 'SuperCombo'
-        });
-      }
-    });
-  }
-
-  const trimmed = extracted.slice(0, 18);
-  if (trimmed.length) {
-    await idbSet(`sc_combos_${charName}`, trimmed);
-  }
-  return { combos: trimmed, page: usedPage };
 }
 
 /**
