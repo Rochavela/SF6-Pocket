@@ -26,6 +26,7 @@ import {
   pullSuperComboCombos,
   getCharacterMoves
 } from './dataService.js';
+import { getMoveImageCandidates, getWikiFrameDataUrl } from './moveImages.js';
 
 const state = {
   frameData: {},
@@ -427,6 +428,20 @@ function renderMoves() {
     .join('');
 }
 
+// Tries each likely SuperCombo file name in turn; the picture stays hidden if none exist.
+function loadMoveShot(urls) {
+  const figure = document.getElementById('moveShot');
+  const img = document.getElementById('moveShotImg');
+  if (!figure || !img || !urls.length) return;
+  let i = 0;
+  img.onload = () => figure.classList.remove('hidden');
+  img.onerror = () => {
+    i += 1;
+    if (i < urls.length) img.src = urls[i];
+  };
+  img.src = urls[0];
+}
+
 function openMoveDetail(stance, key) {
   const move = state.frameData[state.activeChar]?.moves?.[stance]?.[key];
   if (!move) return;
@@ -440,6 +455,11 @@ function openMoveDetail(stance, key) {
   const notes = Array.isArray(move.extraInfo) ? move.extraInfo : [];
 
   els.moveModalBody.innerHTML = `
+    <figure class="move-shot hidden" id="moveShot">
+      <img id="moveShotImg" alt="${escapeHtml(move.moveName)}" referrerpolicy="no-referrer" decoding="async" />
+      <figcaption>Image: <a href="${getWikiFrameDataUrl(state.activeChar)}" target="_blank" rel="noopener">SuperCombo Wiki ↗</a></figcaption>
+    </figure>
+
     <div class="stat-grid">
       <div class="stat-cell"><small>Startup</small><strong>${escapeHtml(formatStartupVal(move.startup))}</strong></div>
       <div class="stat-cell"><small>Active</small><strong>${escapeHtml(move.active ?? '—')}</strong></div>
@@ -480,6 +500,8 @@ function openMoveDetail(stance, key) {
         : ''
     }
   `;
+
+  loadMoveShot(getMoveImageCandidates(state.activeChar, move));
 
   const jumpBtn = document.getElementById('jumpPunishFromMove');
   if (jumpBtn) {
