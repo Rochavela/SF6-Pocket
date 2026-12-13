@@ -354,67 +354,100 @@ button {
 
 /* Categories & Filters */
 .category-bar {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
-.category-bar::-webkit-scrollbar {
-  display: none;
-}
 
 .cat-btn {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #1a2232, #151b27);
+  border: 1px solid #2a3449;
+  border-radius: 16px;
+  color: #cbd5e1;
+  font-size: 1.02rem;
+  font-weight: 650;
+  text-align: left;
+  transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.12s;
+}
+
+.cat-btn:hover {
+  border-color: #3b4a66;
+  color: var(--text);
+}
+
+.cat-btn:active {
+  transform: scale(0.98);
+}
+
+.cat-count {
+  min-width: 30px;
+  padding: 3px 9px;
   border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  background: rgba(148, 163, 184, 0.14);
   color: var(--muted);
-  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 .cat-btn.active {
-  background: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.12));
+  border-color: rgba(125, 211, 252, 0.7);
+  color: #e0f2fe;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.cat-btn.active .cat-count {
+  background: rgba(125, 211, 252, 0.25);
+  color: #e0f2fe;
 }
 
 .filter-chips {
   display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding: 6px 0 10px;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 0 14px;
 }
 
-.filter-chips::-webkit-scrollbar {
-  display: none;
-}
 
 .chip {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 5px 10px;
-  font-size: 0.76rem;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid #2a3449;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: var(--muted);
+  color: #cbd5e1;
   white-space: nowrap;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.chip:hover {
+  border-color: #3b4a66;
 }
 
 .chip.active {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent);
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(110, 231, 183, 0.7);
+  color: #d1fae5;
+}
+
+.chip.active::before {
+  content: '✓ ';
 }
 
 .results-meta {
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   color: var(--muted);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 /* Moves List */
@@ -457,24 +490,67 @@ button {
 }
 
 .input-pill {
-  font-family: var(--mono);
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  font-family: var(--font);
+  font-size: 1rem;
   font-weight: 700;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: #1d2536;
+  border: 1px solid #2c3750;
   color: #e2e8f0;
-  padding: 2px 7px;
-  border-radius: 6px;
-  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 12px;
+  line-height: 1;
+}
+
+/* Direction arrows: one arrow icon rotated per direction, sized to match the buttons */
+.dir-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.dir-key svg {
+  width: 72%;
+  height: 72%;
+  transform: rotate(var(--dir-angle, 0deg));
+}
+
+.dir-key.dir-spin {
+  font-size: 1.1em;
+  font-weight: 800;
+}
+
+.input-plus {
+  color: var(--muted);
+  font-weight: 700;
+  padding: 0 1px;
 }
 
 /* Street Fighter 6 Button Colors */
 .btn-tok {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75em;
+  height: 1.75em;
   font-weight: 800;
-  padding: 0 4px;
-  border-radius: 4px;
-  line-height: 1.3;
+  padding: 0 7px;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+.btn-any {
+  color: #e2e8f0;
+  background: rgba(148, 163, 184, 0.22);
 }
 
 .btn-light {
@@ -508,10 +584,9 @@ button {
 }
 
 .input-pill.large {
-  font-size: 0.9rem;
-  padding: 4px 10px;
-  display: inline-block;
-  margin-bottom: 4px;
+  font-size: 1.2rem;
+  padding: 7px 12px;
+  margin-bottom: 6px;
 }
 
 .move-name {
@@ -1270,4 +1345,23 @@ button {
 .combo-note a,
 .card a {
   color: var(--accent);
+}
+
+/* Phones: two category tiles per row */
+@media (max-width: 520px) {
+  .category-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .cat-btn {
+    min-height: 52px;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+  }
+
+  .chip {
+    padding: 8px 13px;
+    font-size: 0.86rem;
+  }
 }

@@ -120,6 +120,39 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// Direction arrows are drawn as icons (one arrow shape, rotated) so they're
+// big and consistent instead of tiny font glyphs that vary per device.
+const ARROW_ANGLES = {
+  '→': [0, 'forward'],
+  '↘': [45, 'down-forward'],
+  '↓': [90, 'down'],
+  '↙': [135, 'down-back'],
+  '←': [180, 'back'],
+  '↖': [225, 'up-back'],
+  '↑': [270, 'up'],
+  '↗': [315, 'up-forward']
+};
+
+const ARROW_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function renderPlainSegment(text) {
+  let out = '';
+  for (const ch of String(text)) {
+    const arrow = ARROW_ANGLES[ch];
+    if (arrow) {
+      out += `<span class="dir-key" style="--dir-angle:${arrow[0]}deg" role="img" aria-label="${arrow[1]}">${ARROW_SVG}</span>`;
+    } else if (ch === '↻') {
+      out += '<span class="dir-key dir-spin" role="img" aria-label="full circle">↻</span>';
+    } else if (ch === '+') {
+      out += '<span class="input-plus">+</span>';
+    } else {
+      out += escapeHtml(ch);
+    }
+  }
+  return out;
+}
+
 function getButtonTokenClass(token) {
   if (token === 'LP' || token === 'LK' || token === 'L') return 'btn-light';
   if (token === 'MP' || token === 'MK' || token === 'M') return 'btn-medium';
@@ -129,6 +162,7 @@ function getButtonTokenClass(token) {
   if (token === 'DI') return 'btn-heavy';
   if (token === 'DP' || token === 'DRC' || token === 'DR') return 'btn-drive';
   if (token === 'SP') return 'btn-od';
+  if (token === 'P' || token === 'K') return 'btn-any';
   return '';
 }
 
@@ -142,7 +176,7 @@ export function renderColoredInputHtml(text) {
 
   // Match SF6 button tokens preceded by start, whitespace, direction arrows/digits, punctuation, or cr./j.
   // and followed by end, whitespace, punctuation, or another button delimiter.
-  const tokenRegex = /(^|[^A-Za-z])(PPP|KKK|LP|LK|MP|MK|HP|HK|PP|KK|OD|DRC|DR|DP|DI|SA[123]?|CA|SP|[LMH])(?=$|[^A-Za-z])/g;
+  const tokenRegex = /(^|[^A-Za-z])(PPP|KKK|LP|LK|MP|MK|HP|HK|PP|KK|OD|DRC|DR|DP|DI|SA[123]?|CA|SP|[LMHPK])(?=$|[^A-Za-z])/g;
 
   let result = '';
   let lastIdx = 0;
@@ -162,12 +196,12 @@ export function renderColoredInputHtml(text) {
     const cls = getButtonTokenClass(token);
     if (!cls) continue;
 
-    result += escapeHtml(raw.slice(lastIdx, tokenStart));
+    result += renderPlainSegment(raw.slice(lastIdx, tokenStart));
     result += `<span class="btn-tok ${cls}">${escapeHtml(token)}</span>`;
     lastIdx = tokenStart + token.length;
   }
 
-  result += escapeHtml(raw.slice(lastIdx));
+  result += renderPlainSegment(raw.slice(lastIdx));
   return result;
 }
 
