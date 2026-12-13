@@ -1493,3 +1493,64 @@ button {
 .combo-source a {
   color: var(--accent);
 }
+
+/* Home-screen app: the status bar (clock, battery) sits on top of the page
+   because of viewport-fit=cover + black-translucent. Pad around it so the
+   header starts below it, with the header colour filling the strip. */
+.top-bar {
+  padding-top: calc(10px + env(safe-area-inset-top));
+  padding-left: calc(14px + env(safe-area-inset-left));
+  padding-right: calc(14px + env(safe-area-inset-right));
+  background: rgba(11, 14, 20, 0.97);
+}
+
+/* Extra breathing room when launched from the home screen */
+@media (display-mode: standalone) {
+  .top-bar {
+    padding-top: calc(14px + env(safe-area-inset-top));
+  }
+}
+
+.main-column {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* The header still runs edge to edge; its own padding clears the notch. */
+.main-column > .top-bar {
+  margin-left: calc(-1 * env(safe-area-inset-left));
+  margin-right: calc(-1 * env(safe-area-inset-right));
+}
+
+.mobile-nav {
+  padding-left: calc(4px + env(safe-area-inset-left));
+  padding-right: calc(4px + env(safe-area-inset-right));
+}
+
+.modal-backdrop {
+  padding-top: env(safe-area-inset-top);
+}
+
+.modal-sheet {
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 860px) {
+  .desktop-sidebar {
+    padding-top: calc(16px + env(safe-area-inset-top));
+    padding-left: calc(12px + env(safe-area-inset-left));
+  }
+
+  .main-column {
+    padding-left: 0;
+  }
+
+  .main-column > .top-bar {
+    margin-left: 0;
+    padding-left: 14px;
+  }
+
+  .modal-sheet {
+    padding-bottom: 14px;
+  }
+}
