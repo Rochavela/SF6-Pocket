@@ -781,8 +781,13 @@ button {
 }
 
 .combo-route {
-  font-family: var(--mono);
-  font-size: 0.88rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1rem;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -1421,4 +1426,70 @@ button {
   background: #facc15;
   color: #1c1917;
   box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+}
+
+/* Combo cards: route up top, then damage / drive / super at a glance */
+.combo-title {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.combo-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.combo-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.combo-stat {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 74px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.combo-stat small {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.combo-stat strong {
+  font-size: 1rem;
+}
+
+.drive-bars {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.drive-bars i {
+  display: inline-block;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  background: #34d399;
+}
+
+.drive-bars i.half {
+  background: linear-gradient(90deg, #34d399 50%, rgba(52, 211, 153, 0.2) 50%);
+}
+
+.combo-source {
+  font-size: 0.78rem;
+}
+
+.combo-source a {
+  color: var(--accent);
 }
