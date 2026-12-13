@@ -428,18 +428,33 @@ function renderMoves() {
     .join('');
 }
 
-// Tries each likely SuperCombo file name in turn; the picture stays hidden if none exist.
-function loadMoveShot(urls) {
+// Checks every likely SuperCombo file name at once and shows the first one, in
+// priority order, that exists. The picture stays hidden if none do.
+let moveShotRequest = 0;
+async function loadMoveShot(urls) {
   const figure = document.getElementById('moveShot');
   const img = document.getElementById('moveShotImg');
   if (!figure || !img || !urls.length) return;
-  let i = 0;
-  img.onload = () => figure.classList.remove('hidden');
-  img.onerror = () => {
-    i += 1;
-    if (i < urls.length) img.src = urls[i];
-  };
-  img.src = urls[0];
+  const request = ++moveShotRequest;
+  const probes = urls.map(
+    (url) =>
+      new Promise((resolve) => {
+        const probe = new Image();
+        probe.referrerPolicy = 'no-referrer';
+        probe.onload = () => resolve(url);
+        probe.onerror = () => resolve(null);
+        probe.src = url;
+      })
+  );
+  for (const probe of probes) {
+    const url = await probe;
+    if (request !== moveShotRequest) return; // a different move was opened meanwhile
+    if (url) {
+      img.src = url;
+      figure.classList.remove('hidden');
+      return;
+    }
+  }
 }
 
 function openMoveDetail(stance, key) {
