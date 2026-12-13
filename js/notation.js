@@ -4,6 +4,18 @@
  * and frame numbers.
  */
 
+const DIRECTION_LETTERS = {
+  u: '↑',
+  d: '↓',
+  b: '←',
+  f: '→',
+  ub: '↖',
+  uf: '↗',
+  db: '↙',
+  df: '↘',
+  n: '•'
+};
+
 const CLASSIC_MOTION_MAP = [
   [/qcf,qcf/gi, '↓↘→↓↘→'],
   [/qcb,qcb/gi, '↓↙←↓↙←'],
@@ -32,7 +44,11 @@ const CLASSIC_MOTION_MAP = [
   [/\bf\+/gi, '→+'],
   [/\bb\+/gi, '←+'],
   [/\bd\+/gi, '↓+'],
-  [/\bu\+/gi, '↑+']
+  [/\bu\+/gi, '↑+'],
+  // "dp" shorthand and any direction letters left on their own, e.g. "> b",
+  // "ub/u/uf", "d,u+LK", "db/d/df+SP". Lowercase only, so buttons aren't touched.
+  [/\bdp(?=\+)/g, '→↓↘'],
+  [/(^|[\s,/>(+])(ub|uf|db|df|u|d|b|f|n)(?=$|[\s,/+>)])/g, (m, pre, dir) => pre + DIRECTION_LETTERS[dir]]
 ];
 
 export function toClassicVisual(plnCmd) {
@@ -142,6 +158,8 @@ function renderPlainSegment(text) {
     const arrow = ARROW_ANGLES[ch];
     if (arrow) {
       out += `<span class="dir-key" style="--dir-angle:${arrow[0]}deg" role="img" aria-label="${arrow[1]}">${ARROW_SVG}</span>`;
+    } else if (ch === '•') {
+      out += '<span class="dir-key dir-neutral" role="img" aria-label="neutral">N</span>';
     } else if (ch === '↻') {
       out += '<span class="dir-key dir-spin" role="img" aria-label="full circle">↻</span>';
     } else if (ch === '+') {
@@ -162,7 +180,8 @@ function getButtonTokenClass(token) {
   if (token === 'DI') return 'btn-heavy';
   if (token === 'DP' || token === 'DRC' || token === 'DR') return 'btn-drive';
   if (token === 'SP') return 'btn-od';
-  if (token === 'P' || token === 'K') return 'btn-any';
+  if (token === 'P' || token === 'K' || token === 'A') return 'btn-any';
+  if (token === 'Auto') return 'btn-auto';
   return '';
 }
 
@@ -176,7 +195,7 @@ export function renderColoredInputHtml(text) {
 
   // Match SF6 button tokens preceded by start, whitespace, direction arrows/digits, punctuation, or cr./j.
   // and followed by end, whitespace, punctuation, or another button delimiter.
-  const tokenRegex = /(^|[^A-Za-z])(PPP|KKK|LP|LK|MP|MK|HP|HK|PP|KK|OD|DRC|DR|DP|DI|SA[123]?|CA|SP|[LMHPK])(?=$|[^A-Za-z])/g;
+  const tokenRegex = /(^|[^A-Za-z])(PPP|KKK|LP|LK|MP|MK|HP|HK|PP|KK|OD|DRC|DR|DP|DI|SA[123]?|CA|SP|Auto|A{1,3}|[LMH]{2,3}|[LMHPK])(?=$|[^A-Za-z])/g;
 
   let result = '';
   let lastIdx = 0;
@@ -193,11 +212,12 @@ export function renderColoredInputHtml(text) {
       continue;
     }
 
-    const cls = getButtonTokenClass(token);
-    if (!cls) continue;
+    // "AA", "AAA", "LMH", "MH": one key per button, the way the game shows them
+    const keys = /^(A{2,3}|[LMH]{2,3})$/.test(token) ? token.split('') : [token];
+    if (keys.some((k) => !getButtonTokenClass(k))) continue;
 
     result += renderPlainSegment(raw.slice(lastIdx, tokenStart));
-    result += `<span class="btn-tok ${cls}">${escapeHtml(token)}</span>`;
+    result += keys.map((k) => `<span class="btn-tok ${getButtonTokenClass(k)}">${escapeHtml(k)}</span>`).join('');
     lastIdx = tokenStart + token.length;
   }
 
