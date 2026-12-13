@@ -1,0 +1,25 @@
+# Secrets & Credentials
+*.env
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.*
+*secret*
+.aws/
+.ssh/
+
+# Dependencies & Build Outputs
+node_modules/
+dist/
+build/
+.cache/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
