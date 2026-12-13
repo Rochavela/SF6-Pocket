@@ -1239,3 +1239,35 @@ button {
     bottom: 24px;
   }
 }
+
+/* Phones: give the fighter name room by moving the notation toggle to its own row */
+@media (max-width: 520px) {
+  .top-row {
+    flex-wrap: wrap;
+  }
+
+  .notation-toggle {
+    order: 10;
+    flex-basis: 100%;
+    display: flex;
+  }
+
+  .notation-toggle .not-btn {
+    flex: 1;
+  }
+
+  .char-trigger-text small {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.combo-note.unverified {
+  color: var(--safe);
+}
+
+.combo-note a,
+.card a {
+  color: var(--accent);
+}
