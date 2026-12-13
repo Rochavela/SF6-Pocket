@@ -1,5 +1,4 @@
-const CACHE_NAME = 'sf6-pocket-v2';
-const IMG_CACHE = 'sf6-pocket-img-v1';
+const CACHE_NAME = 'sf6-pocket-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -26,7 +25,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME && k !== IMG_CACHE)
+          .filter((k) => k !== CACHE_NAME)
           .map((k) => caches.delete(k))
       )
     )
@@ -39,29 +38,6 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-
-  // Cache Capcom character headshots once viewed so they work offline
-  if (
-    url.hostname === 'www.streetfighter.com' &&
-    url.pathname.includes('/6/assets/images/character/')
-  ) {
-    event.respondWith(
-      caches.open(IMG_CACHE).then((cache) =>
-        cache.match(req).then((cached) => {
-          if (cached) return cached;
-          return fetch(req)
-            .then((res) => {
-              if (res && (res.status === 200 || res.type === 'opaque')) {
-                cache.put(req, res.clone());
-              }
-              return res;
-            })
-            .catch(() => cached);
-        })
-      )
-    );
-    return;
-  }
 
   // Other external APIs (GitHub raw, SuperCombo Wiki): network-first
   if (url.origin !== self.location.origin) {
