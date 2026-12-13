@@ -462,12 +462,18 @@ button {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 10px 12px;
-  display: grid;
-  grid-template-columns: 1fr auto;
+  /* Frame boxes sit beside the move, and drop below it when a long input needs the room */
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+  justify-content: space-between;
   text-align: left;
   transition: border-color 0.12s, background 0.12s;
+}
+
+.move-card > .move-main {
+  flex: 1 1 190px;
 }
 
 .move-card:hover {
@@ -1392,4 +1398,20 @@ button {
 
 .move-shot figcaption a {
   color: var(--accent);
+}
+
+/* "Auto" (Modern assist) as a soft label rather than a button */
+.btn-tok.btn-auto {
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 0.8em;
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.dir-key.dir-neutral {
+  font-size: 0.85em;
+  font-weight: 800;
+  background: #cbd5e1;
 }
