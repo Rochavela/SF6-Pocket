@@ -227,6 +227,13 @@ export function getCharacterPublicLinks(charName) {
   ];
 }
 
+// Notes should be a list of strings, but the source spreadsheet sometimes has a
+// single string or a leftover "#ERROR!" cell (e.g. Sagat's Jump MK).
+export function cleanNotes(notes) {
+  const list = Array.isArray(notes) ? notes : typeof notes === 'string' ? [notes] : [];
+  return list.filter((n) => typeof n === 'string' && n.trim() && !/^#(ERROR|REF|N\/A|VALUE)!?/i.test(n.trim()));
+}
+
 /**
  * Normalizes a character's moves across all stance/install categories into a clean array.
  */
@@ -240,6 +247,7 @@ export function getCharacterMoves(charObj) {
       if (move.moveType === 'taunt') continue;
       all.push({
         ...move,
+        extraInfo: cleanNotes(move.extraInfo),
         _key: key,
         _stance: stance
       });

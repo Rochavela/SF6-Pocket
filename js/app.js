@@ -23,7 +23,8 @@ import {
   getCharacterPublicLinks,
   getCharacterPortraitUrl,
   loadSuperComboCombos,
-  getCharacterMoves
+  getCharacterMoves,
+  cleanNotes
 } from './dataService.js';
 import { getMoveImageCandidates, getWikiFrameDataUrl } from './moveImages.js';
 
@@ -464,7 +465,7 @@ function openMoveDetail(stance, key) {
   const onBlockNum = parseLeadingFrame(move.onBlock);
   const canTestPunish = onBlockNum !== null && onBlockNum <= -4;
   const xxText = Array.isArray(move.xx) && move.xx.length ? move.xx.join(', ').toUpperCase() : 'None';
-  const notes = Array.isArray(move.extraInfo) ? move.extraInfo : [];
+  const notes = cleanNotes(move.extraInfo);
 
   els.moveModalBody.innerHTML = `
     <figure class="move-shot hidden" id="moveShot">
