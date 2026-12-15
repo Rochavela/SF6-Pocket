@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "license": "Combo text from SuperCombo Wiki (wiki.supercombo.gg); see each source link.",
   "fighters": {
     "A.K.I.": {
@@ -2083,6 +2083,17 @@
         },
         {
           "section": "Drive Rush Combos",
+          "route": "DR ~ 2LK, 5MP...",
+          "position": "Anywhere",
+          "damage": "680+",
+          "drive": "1",
+          "super": "0",
+          "difficulty": "Medium",
+          "notes": "A combo off a drive rush low, good to jumpscare the opponent with.",
+          "modern": false
+        },
+        {
+          "section": "Drive Rush Combos",
           "route": "PC 5HK, DR ~ 5HP > KK ~ 623P / dl.214K / {623K, 623HP}",
           "position": "Anywhere",
           "damage": "2297 / 1840 / 2513",
@@ -2101,17 +2112,6 @@
           "super": "0",
           "difficulty": "Medium",
           "notes": "Almost always worth the drive.",
-          "modern": false
-        },
-        {
-          "section": "Drive Rush Combos",
-          "route": "PC 5HK, DR ~ 5HP > 236KK ~ dl.6HK, KK ~ 623P / {623K, 623HP}",
-          "position": "Anywhere",
-          "damage": "2652 / 2713",
-          "drive": "3",
-          "super": "0",
-          "difficulty": "Medium",
-          "notes": "-",
           "modern": false
         }
       ]
