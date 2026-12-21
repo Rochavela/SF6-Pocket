@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "license": "Combo text from SuperCombo Wiki (wiki.supercombo.gg); see each source link.",
   "fighters": {
     "A.K.I.": {
@@ -2050,31 +2050,31 @@
         },
         {
           "section": "Super Art Combos",
-          "route": "Any Cancellable Medium or Heavy Normal > KK ~ HK > 214214K / 236236K / 236236P",
+          "route": "5MK > 214214K / 236236K / 236236P",
           "position": "Anywhere",
-          "damage": "Variable",
+          "damage": "2600 / 3400 / 4600",
+          "drive": "0",
+          "super": "1 / 2 / 3",
+          "difficulty": "Very Hard",
+          "notes": "Single-hit confirmable (15-frame window)",
+          "modern": false
+        },
+        {
+          "section": "Super Art Combos",
+          "route": "5HP > 214214K / 236236K / 236236P",
+          "position": "Anywhere",
+          "damage": "2800 / 3600 / 4800",
           "drive": "0",
           "super": "1 / 2 / 3",
           "difficulty": "Medium",
-          "notes": "Ken's main way of going into a super in his grounded combos.",
+          "notes": "Single-hit confirmable (19-frame window)",
           "modern": false
         },
         {
           "section": "Super Art Combos",
-          "route": "(2MP), 5MP ~ HP > 236KK ~ dl.6HK, 236KK ~ dl.6HK, / {KK ~ HK > 214214K} / {KK ~ HK, 236236K} / {KK ~ 623P > 236236P}",
-          "position": "Near Corner or Corner",
-          "damage": "3360 / 3880 / 4805 / (3520 / 4040 / 4950)",
-          "drive": "4",
-          "super": "1 / 2 / 3",
-          "difficulty": "Hard",
-          "notes": "-",
-          "modern": false
-        },
-        {
-          "section": "Super Art Combos",
-          "route": "5MK > 214214K / 236236K / {236236P, 623MP}",
+          "route": "KK ~ HK > 214214K / 236236K / 236236P",
           "position": "Anywhere",
-          "damage": "2600 / 3400 / 4600",
+          "damage": "400 / 3040 / 4000",
           "drive": "0",
           "super": "1 / 2 / 3",
           "difficulty": "Very Hard",
