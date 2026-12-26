@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-26",
   "license": "Combo text from SuperCombo Wiki (wiki.supercombo.gg); see each source link.",
   "fighters": {
     "A.K.I.": {
@@ -1004,29 +1004,29 @@
           "drive": "0",
           "super": "",
           "difficulty": "Hard",
-          "notes": "Light extensions using Clap from point-blank",
+          "notes": "Extended light strings using Clap",
           "modern": false
         },
         {
           "section": "Optimal Routing From 2mk Starter",
-          "route": "2MK > 5LP > 22P... / Drive Rush 5MP > 2MK > 2LP > 22P... / ...2LP > 214LP/MP OR 2[8]K / ...5LP ~ Double Slaps > 214K ~ Teppo Triple OR HP Headbutt)",
+          "route": "2MK > 2LP/5LP > 22P... / ...2LP > MP Headbutt OR Sumo Smash / ...Double Slaps > Teppo Triple Slaps OR MP/HP Headbutt",
           "position": "",
           "damage": "",
           "drive": "0",
           "super": "",
           "difficulty": "Hard",
-          "notes": "Use case for 2MK starter from point-blank",
+          "notes": "Optimal routing after a point-blank 2MK",
           "modern": false
         },
         {
-          "section": "Double-Clap Combos With Enhanced Hands",
-          "route": "(Medium Starter Combo)... 2LP > MP Enhanced Hands > 5LK > 22P... / (Medium Starter Combo)...HP Enhanced Hands > 2LP > [2]8K",
+          "section": "Enhanced Hands In Clap Combos",
+          "route": "(2MK Starter Combo)... 2LP > MP Enhanced Hands > 5LK > 22P... / (2MK Starter Combo)...HP Enhanced Hands > 2LP > [2]8K",
           "position": "",
           "damage": "",
           "drive": "0",
           "super": "",
           "difficulty": "Hard",
-          "notes": "Using Enhanced Hands to extend Clap combos",
+          "notes": "Extended Clap combos using Sumo Spirit",
           "modern": false
         },
         {

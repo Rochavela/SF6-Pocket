@@ -105,6 +105,11 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// For links built from outside data: https only, escaped for use in an attribute.
+function safeHref(url) {
+  return /^https:\/\//i.test(String(url ?? '')) ? escapeHtml(url) : '#';
+}
+
 function getFighterCode(charName) {
   const code = state.frameData[charName]?.stats?.threeLetterCode;
   if (code) return code;
@@ -121,8 +126,17 @@ function renderAvatarHtml(charName, sizeClass = '') {
 // 3-letter badge underneath; the headshot covers it once it loads, and is removed if it fails (e.g. offline).
 function avatarInnerHtml(charName, color, code) {
   const url = getCharacterPortraitUrl(charName);
-  return `<span class="avatar-fallback" style="background:${escapeHtml(color)}33">${escapeHtml(code)}</span><img src="${escapeHtml(url)}" alt="" loading="lazy" decoding="async" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" />`;
+  return `<span class="avatar-fallback" style="background:${escapeHtml(color)}33">${escapeHtml(code)}</span><img src="${escapeHtml(url)}" alt="" loading="lazy" decoding="async" data-avatar />`;
 }
+
+// Image load/error events don't bubble, so listen in the capture phase. Inline
+// onload/onerror attributes are blocked by the Content Security Policy.
+document.addEventListener('load', (e) => {
+  if (e.target.matches?.('img[data-avatar]')) e.target.parentElement.classList.add('has-img');
+}, true);
+document.addEventListener('error', (e) => {
+  if (e.target.matches?.('img[data-avatar]')) e.target.remove();
+}, true);
 
 // Categorize moves cleanly for pocket lookup
 function getMoveBucket(move) {
@@ -319,10 +333,10 @@ function renderStatusAndHeader() {
   const capPage = links[1].links[0].url;
   const fatUrl = links[2].links[0].url;
   els.fighterQuickLinks.innerHTML = `
-    <a class="ext-pill" href="${scOverview}" target="_blank" rel="noopener">SuperCombo ↗</a>
-    <a class="ext-pill" href="${scCombos}" target="_blank" rel="noopener">Wiki Combos ↗</a>
-    <a class="ext-pill" href="${fatUrl}" target="_blank" rel="noopener">FAT ↗</a>
-    <a class="ext-pill" href="${capPage}" target="_blank" rel="noopener">Capcom ↗</a>
+    <a class="ext-pill" href="${safeHref(scOverview)}" target="_blank" rel="noopener">SuperCombo ↗</a>
+    <a class="ext-pill" href="${safeHref(scCombos)}" target="_blank" rel="noopener">Wiki Combos ↗</a>
+    <a class="ext-pill" href="${safeHref(fatUrl)}" target="_blank" rel="noopener">FAT ↗</a>
+    <a class="ext-pill" href="${safeHref(capPage)}" target="_blank" rel="noopener">Capcom ↗</a>
   `;
 }
 
@@ -475,7 +489,7 @@ function openMoveDetail(stance, key) {
   els.moveModalBody.innerHTML = `
     <figure class="move-shot hidden" id="moveShot">
       <img id="moveShotImg" alt="${escapeHtml(move.moveName)}" referrerpolicy="no-referrer" decoding="async" />
-      <figcaption>Image: <a href="${getWikiFrameDataUrl(state.activeChar)}" target="_blank" rel="noopener">SuperCombo Wiki ↗</a></figcaption>
+      <figcaption>Image: <a href="${safeHref(getWikiFrameDataUrl(state.activeChar))}" target="_blank" rel="noopener">SuperCombo Wiki ↗</a></figcaption>
     </figure>
 
     <div class="stat-grid">
@@ -561,7 +575,7 @@ function renderCustomComboCard(c) {
       ${c.notes ? `<div class="combo-note">${escapeHtml(c.notes)}</div>` : ''}
       ${
         c._unverified
-          ? `<div class="combo-note unverified">⚠ Unverified, test in Training Mode. <a href="${c._wikiUrl}" target="_blank" rel="noopener">Check on SuperCombo ↗</a></div>`
+          ? `<div class="combo-note unverified">⚠ Unverified, test in Training Mode. <a href="${safeHref(c._wikiUrl)}" target="_blank" rel="noopener">Check on SuperCombo ↗</a></div>`
           : ''
       }
     </article>
@@ -592,7 +606,7 @@ function renderSuperComboCard(c, sourceUrl) {
         <span class="combo-stat"><small>Super</small><strong>${escapeHtml(c.super || '0')}</strong></span>
       </div>
       ${c.notes ? `<div class="combo-note">${escapeHtml(c.notes)}</div>` : ''}
-      <div class="combo-source"><a href="${sourceUrl}" target="_blank" rel="noopener">From SuperCombo Wiki ↗</a></div>
+      <div class="combo-source"><a href="${safeHref(sourceUrl)}" target="_blank" rel="noopener">From SuperCombo Wiki ↗</a></div>
     </article>
   `;
 }
@@ -628,7 +642,7 @@ async function renderCombos() {
       html += `
         <div class="card">
           <strong>No combos for ${escapeHtml(charName)} yet</strong>
-          <p class="muted">Check the <a href="${wikiCombosUrl}" target="_blank" rel="noopener">SuperCombo combo page ↗</a> and save the ones you use with + Add Combo.</p>
+          <p class="muted">Check the <a href="${safeHref(wikiCombosUrl)}" target="_blank" rel="noopener">SuperCombo combo page ↗</a> and save the ones you use with + Add Combo.</p>
         </div>
       `;
     }
@@ -745,7 +759,7 @@ function renderSources() {
           ${g.links
             .map(
               (l) =>
-                `<a class="source-btn" href="${l.url}" target="_blank" rel="noopener">${escapeHtml(l.label)} ↗</a>`
+                `<a class="source-btn" href="${safeHref(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)} ↗</a>`
             )
             .join('')}
         </div>
