@@ -1,3 +1,7 @@
+> [!CAUTION]
+> # 🛑 STOP: safety steps come first
+> Finish the checklist in [AGENTS.md](AGENTS.md) before adding anything new.
+
 # SF6 Pocket
 
 A phone-friendly Street Fighter 6 quick reference: normals, specials, supers and frame data for all 32 fighters, a punish finder, and your own combo notes. It's a plain HTML/CSS/JS app with no build step, and it works offline once loaded.
