@@ -5,10 +5,10 @@ If the owner asks for something new, first remind them of this list and offer to
 Urgent fixes to something broken are fine.
 
 - [ ] Read the owner's homebase rules (security first, then structure).
-- [ ] List every site the pages load from, then add a Content Security Policy that allows only those.
-- [ ] Lock the add-ons in `.github/workflows/supercombo-combos.yml` to full commit hashes.
-- [ ] Give the scheduled job a time limit.
-- [ ] Turn on Dependabot so locked versions still get update suggestions.
+- [x] List every site the pages load from, then add a Content Security Policy that allows only those.
+- [x] Lock the add-ons in `.github/workflows/supercombo-combos.yml` to full commit hashes.
+- [x] Give the scheduled job a time limit.
+- [x] Turn on Dependabot so locked versions still get update suggestions.
 - [ ] Test every feature on a phone-size screen, and run the scheduled job once.
 - [ ] Show the owner the result and get a yes before it goes live.
 
